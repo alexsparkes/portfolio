@@ -1,7 +1,8 @@
 "use client";
 
 import { SiGithub as Github } from "@icons-pack/react-simple-icons";
-import { Linkedin, Menu, X } from "lucide-react";
+import { Linkedin } from "@/components/icons/linkedin";
+import { Menu, X } from "lucide-react";
 import { ModeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
@@ -66,6 +67,7 @@ export const Navbar = () => {
 
   // Auto-close on route change (e.g., Back/Forward navigation)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (mobileOpen) setMobileOpen(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);

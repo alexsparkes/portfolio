@@ -7,6 +7,9 @@ export const Footer = () => {
   const [year, setYear] = useState(new Date().getFullYear());
 
   useEffect(() => {
+    // Resyncs from the client's real clock in case the server-rendered
+    // year is stale (e.g. static page served across a year boundary).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setYear(new Date().getFullYear());
   }, []);
 

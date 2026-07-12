@@ -1,12 +1,38 @@
 [
   {
+    "company": "Heuro Studios Limited",
+    "slug": "heuro-studios",
+    "role": "Co-Founder & CTO",
+    "duration": "2026 - Present",
+    "location": "Hull, UK",
+    "description": "Co-founded a games and immersive digital experiences studio, running three tracks: original game development, immersive heritage and cultural technology, and client web development. Lead technical direction and delivery across all three.",
+    "logo": "/companies/heuro-studios.png",
+    "website": "https://heuro.studio",
+    "projects": [],
+    "responsibilities": [
+      "Set technical direction across original game development, immersive/heritage technology, and client web development",
+      "Design and build production web applications for client and studio use",
+      "Manage cloud infrastructure and deployment, primarily on Cloudflare Workers",
+      "Collaborate with co-founders on studio strategy, funding, and partnerships"
+    ],
+    "technologies": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Cloudflare Workers",
+      "D1",
+      "Drizzle",
+      "Git"
+    ]
+  },
+  {
     "company": "VISR Dynamics Ltd",
     "slug": "visr-dynamics",
     "role": "Software Developer",
-    "duration": "2024 - Present",
+    "duration": "2024 - 2026",
     "location": "Hull, UK",
     "description": "Developing educational web applications for immersive experiences and creating website for brand presence.",
-    "logo": "/companies/visr-dynamics.png",
+    "logo": "/visr-logo-red.svg",
     "website": "https://visrdynamics.com",
     "projects": [
       {

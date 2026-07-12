@@ -45,6 +45,10 @@ const nextConfig = {
     // ppr: "incremental",
   },
 
+  // Next.js 16 defaults to Turbopack; this acknowledges the webpack config
+  // below is intentional (only applied for the ANALYZE build).
+  turbopack: {},
+
   // Compression
   compress: true,
 

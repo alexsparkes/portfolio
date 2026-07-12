@@ -30,7 +30,8 @@ export const metadata: Metadata = {
     default: "Alex Sparkes - Portfolio",
     template: "%s | Alex Sparkes",
   },
-  description: "Alex Sparkes' portfolio website",
+  description:
+    "Portfolio of Alex Sparkes, software developer and co-founder of Heuro Studios.",
   keywords: [
     "Alex Sparkes",
     "Full Stack Developer",
@@ -38,6 +39,8 @@ export const metadata: Metadata = {
     "Next.js",
     "Web Development Portfolio",
     "UK Developer",
+    "Heuro Studios",
+    "Game Developer",
   ],
   authors: [{ name: "Alex Sparkes", url: "https://alexspark.es" }],
   creator: "Alex Sparkes",
@@ -47,7 +50,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Alex Sparkes - Portfolio",
-    description: "Alex Sparkes' portfolio website",
+    description:
+      "Portfolio of Alex Sparkes, software developer and co-founder of Heuro Studios.",
     type: "website",
     locale: "en_GB",
     url: "/",
@@ -58,7 +62,8 @@ export const metadata: Metadata = {
     site: "@alexmsparkes",
     creator: "@alexmsparkes",
     title: "Alex Sparkes - Portfolio",
-    description: "Alex Sparkes' portfolio website",
+    description:
+      "Portfolio of Alex Sparkes, software developer and co-founder of Heuro Studios.",
   },
   icons: {
     icon: "/favicon.ico",
@@ -75,13 +80,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     "@type": "Person",
     name: "Alex Sparkes",
     url: "https://alexspark.es",
-    jobTitle: "Full Stack Developer",
+    jobTitle: "Co-Founder & CTO",
     email: "mailto:alexsparkes@gmail.com",
     sameAs: [
       "https://github.com/alexsparkes",
       "https://www.linkedin.com/in/alex-sparkes/",
       "https://x.com/alexmsparkes",
     ],
+    worksFor: {
+      "@type": "Organization",
+      name: "Heuro Studios Limited",
+      url: "https://heuro.studio",
+    },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "University of Hull",

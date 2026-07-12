@@ -46,9 +46,12 @@ export const About = () => {
             </h1>
             <div className="space-y-4">
               <p className="lexend text-lg leading-relaxed">
-                Hey! I&apos;m Alex, a third year Computer Science student at
-                Hull University. I&apos;ve been messing around with code since I
-                was little and now its my career.
+                Hey! I&apos;m Alex, a software developer and co-founder of
+                Heuro Studios, a Hull-based games and immersive digital
+                experiences studio. I graduated from the University of Hull
+                with a First in Computer Science for Games Programming, and
+                I&apos;ve been messing around with code since I was little;
+                now it&apos;s my career.
               </p>
               <p className="lexend text-foreground/80 leading-relaxed">
                 When I&apos;m not working on projects, you&apos;ll find me

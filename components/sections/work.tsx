@@ -50,7 +50,7 @@ export const Work: FC = () => {
                   <div className="flex items-start gap-4">
                     <div className="flex-shrink-0 w-12 h-12 bg-white rounded-lg flex items-center justify-center group-hover:bg-gray-50 transition-colors border">
                       <Image
-                        src="/visr-logo-red.svg"
+                        src={job.logo}
                         alt={`${job.company} logo`}
                         width={32}
                         height={32}

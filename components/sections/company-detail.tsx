@@ -46,7 +46,7 @@ export const CompanyDetail: FC<CompanyDetailProps> = ({ company }) => {
           <div className="flex items-start gap-6 mb-6">
             <div className="flex-shrink-0 w-16 h-16 bg-white rounded-xl flex items-center justify-center border">
               <Image
-                src="/visr-logo-red.svg"
+                src={company.logo ?? "/logo.svg"}
                 alt={`${company.company} logo`}
                 width={48}
                 height={48}
@@ -92,6 +92,7 @@ export const CompanyDetail: FC<CompanyDetailProps> = ({ company }) => {
         </div>
 
         {/* Projects Section */}
+        {company.projects.length > 0 && (
         <div className="mb-12">
           <h2 className="text-[30px] md:text-[40px] xl:text-[45px] bodoni mb-8">
             Projects I Worked On
@@ -135,6 +136,7 @@ export const CompanyDetail: FC<CompanyDetailProps> = ({ company }) => {
             ))}
           </div>
         </div>
+        )}
 
         {/* Responsibilities Section */}
         <div className="mb-12">

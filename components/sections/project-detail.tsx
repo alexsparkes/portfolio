@@ -4,13 +4,13 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ExternalLink,
-  Github,
   Calendar,
   Users,
   CheckCircle,
   Code,
   Award,
 } from "lucide-react";
+import { SiGithub as Github } from "@icons-pack/react-simple-icons";
 
 interface Project {
   slug: string;

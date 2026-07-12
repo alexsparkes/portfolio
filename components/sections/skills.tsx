@@ -16,6 +16,7 @@ import {
   SiSharp,
   SiVercel,
   SiRider,
+  SiCloudflare,
 } from "@icons-pack/react-simple-icons";
 import { Code2 } from "lucide-react";
 
@@ -56,6 +57,7 @@ export const Skills: FC = () => {
     {
       title: "Cloud & DevOps",
       items: [
+        { name: "Cloudflare Workers", Icon: SiCloudflare },
         { name: "Vercel", Icon: SiVercel },
         { name: "Docker", Icon: SiDocker },
         { name: "Git", Icon: SiGit },

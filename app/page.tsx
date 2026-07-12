@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Home",
   description:
-    "Alex Sparkes is a full stack developer based in the UK. He has a passion for creating beautiful, functional websites and applications.",
+    "Alex Sparkes is a software developer and co-founder of Heuro Studios, based in Hull, UK. He has a passion for creating beautiful, functional websites and applications.",
   alternates: {
     canonical: "/",
   },
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "Software Engineer",
     "Next.js Developer",
     "TypeScript",
+    "Heuro Studios",
   ],
 };
 

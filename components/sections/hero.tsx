@@ -20,7 +20,7 @@ export const Hero = () => {
           Sparkes
         </span>
         <span className="text-[25px] lexend font-semibold text-foreground">
-          Student &middot; Developer
+          Developer &middot; Founder
         </span>
         <Button
           className="mt-5 lexend gap-3 group capitalize"
