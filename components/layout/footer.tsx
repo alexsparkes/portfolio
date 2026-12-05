@@ -130,14 +130,14 @@ export const Footer = () => (
       />
       <div className="wrap overflow-hidden">
         <svg
-          viewBox="0 0 860 150"
-          className="bodoni block w-full translate-y-[9%] text-foreground"
+          viewBox="0 0 538 150"
+          className="type-display block w-full translate-y-[9%] text-foreground"
           role="presentation"
         >
           <text
             x="0"
             y="135"
-            textLength="860"
+            textLength="538"
             lengthAdjust="spacingAndGlyphs"
             fill="currentColor"
             style={{ fontSize: 170, letterSpacing: "-0.02em" }}

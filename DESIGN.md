@@ -1,6 +1,6 @@
 ---
 name: Alex Sparkes Portfolio
-description: An overcast-paper and ink portfolio in two modes, set in Libre Bodoni and Lexend Deca.
+description: An overcast-paper and ink portfolio in two modes, set in Archivo (condensed) and Lexend Deca.
 colors:
   primary: "#171717"
   on-primary: "#FAFAFA"
@@ -15,17 +15,17 @@ colors:
   destructive: "#EF4444"
 typography:
   display:
-    fontFamily: Libre Bodoni
+    fontFamily: Archivo
     fontSize: 9.375rem
-    fontWeight: 400
+    fontWeight: 800
     lineHeight: 0.9
-    letterSpacing: -0.02em
+    letterSpacing: -0.005em
   h1:
-    fontFamily: Libre Bodoni
+    fontFamily: Archivo
     fontSize: 4.5rem
-    fontWeight: 400
-    lineHeight: 1
-    letterSpacing: -0.02em
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: -0.005em
   h2:
     fontFamily: Lexend Deca
     fontSize: 1.5rem
@@ -78,9 +78,9 @@ components:
 
 ## Overview
 
-A personal portfolio for a games and web developer, treated like a printed
-monograph rather than a product page. Large Bodoni lettering sets the tone: high
-contrast, a little theatrical, and always used for names and section titles.
+A personal portfolio for a games and web developer. Heavy, condensed Archivo
+sets the tone: industrial, like equipment labels and ship signage from the
+worlds Alex builds, and always used for names and section titles.
 Lexend Deca carries everything that needs to be read. The interface stays quiet
 so the work (SINSTRUCK, client sites, photography) leads.
 
@@ -112,11 +112,16 @@ rendered equivalents.
 
 ## Typography
 
-Two families, loaded with `next/font`: Libre Bodoni (display) and Lexend Deca
+Two families, loaded with `next/font`: Archivo (display) and Lexend Deca
 (text). Do not add a third.
 
-- **Display and h1 (Bodoni):** names and section titles. Tight leading and
-  slightly negative tracking. Display is reserved for the hero name (up to 150px, fluid), the site's
+- **Display and h1 (Archivo, condensed):** names and section titles, set at
+  weight 800 and the narrowest width (`font-stretch: 62%`, Archivo's `wdth`
+  axis) through the `type-display` class and the `t-section` utility. Tight
+  leading, near-zero tracking. It was chosen over Libre Bodoni because its
+  even, heavy strokes stay legible in the hero fog where hairlines vanish.
+  The share image uses static Archivo Narrow, since its renderer can't use
+  variable axes. Display is reserved for the hero name (up to 150px, fluid), the site's
   signature; section titles stop at 4.5rem. Headings use balanced wrapping.
 - **h2 (Lexend, 600):** sub-sections, card titles, experience roles.
 - **Body (Lexend, 17px / 1.7):** capped at 62ch for comfortable measure.
@@ -155,7 +160,7 @@ else is circular.
 - **Button (primary):** pill, ink fill, paper text. Hover softens to secondary.
   Secondary buttons are the same pill with a hairline border and no fill.
 - **Card:** project cards use the surface colour with an image at a fixed aspect
-  ratio, a Bodoni title, outlined stack tags and a one-line status and year.
+  ratio, a condensed Archivo title, outlined stack tags and a one-line status and year.
   Never nest cards inside cards. Work is grouped: the game leads as a wide
   card, then "Websites for businesses" (built through Heuro Studios, with a
   link to heuro.studio/contact), then side projects.
@@ -163,14 +168,14 @@ else is circular.
   Skill chips invert on hover; stack tags on cards are static.
 - **Navbar:** one opaque bar with a hairline under it, the same at every scroll
   depth (no blur, shrink or floating pill). The AS mark and "Alex Sparkes" in
-  Bodoni on the left; plain Lexend words (Work, Gallery, Contact) on the right
+  Archivo on the left; plain Lexend words (Work, Gallery, Contact) on the right
   draw a 1px underline on hover, and the current page holds a 2px bar. Social
   links and the theme toggle are bare icons, no discs. The mobile menu is a
-  full-screen opaque sheet with the words set large in Bodoni.
+  full-screen opaque sheet with the words set large in condensed Archivo.
 - **Footer:** the close of every page and the `#contact` anchor. A "Say hello"
   sign-off that routes projects to Heuro Studios and everything else to email,
   two short link columns, a copyright row, then "SPARKES" set across the full
-  width in Bodoni, sinking off the bottom edge into a soft glow.
+  width in condensed Archivo, sinking off the bottom edge into a soft glow.
 - **Lightbox:** one shared component (`components/ui/lightbox.tsx`) for every
   image that opens larger: project lead images and screenshots, the gallery and
   the home contact sheet. Near-black backdrop; the image fades and scales in.
@@ -179,7 +184,7 @@ else is circular.
   returns to the thumbnail on close.
 - **Press:** coverage is Heuro's story, so it lives as an "In the press" row on
   the Heuro Studios company page (`data/press.json`), not on the home page.
-- **404:** the hero's fog over a huge Bodoni 404, "Lost in the fog".
+- **404:** the hero's fog over a huge condensed 404, "Lost in the fog".
 - **Focus ring:** 2px outline in ring colour, 3px offset, on every interactive
   element. Never remove it.
 - **Browser surfaces:** text selection inverts (ink on paper becomes paper on
@@ -188,7 +193,7 @@ else is circular.
 ## Do's and Don'ts
 
 - Do keep the page monochrome and let imagery supply the colour.
-- Do use Bodoni for names and section titles only, Lexend for everything else.
+- Do use condensed Archivo for names and section titles only, Lexend for everything else.
 - Do respect `prefers-reduced-motion`. The page has two authored moments: the
   hero (the name decodes letter by letter like a radio signal tuning in, under
   drifting WebGL fog that the pointer clears like a lantern, a nod to

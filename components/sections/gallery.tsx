@@ -115,7 +115,7 @@ export const Gallery = () => {
 
       {/* Natural end of the page: the full collection */}
       <div className="mt-16 grid gap-8 border-t hairline pt-12 lg:grid-cols-[1fr_minmax(0,32rem)] lg:gap-16 sm:mt-24">
-        <h2 className="bodoni text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] tracking-tight text-balance">
+        <h2 className="type-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] tracking-tight text-balance">
           The full collection lives on {meta.platform}
         </h2>
         <div>

@@ -8,12 +8,13 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import { Libre_Bodoni, Lexend_Deca } from "next/font/google";
+import { Archivo, Lexend_Deca } from "next/font/google";
 
-const bodoni = Libre_Bodoni({
+const display = Archivo({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bodoni",
+  weight: "variable",
+  axes: ["wdth"],
+  variable: "--font-display",
 });
 const lexendDeca = Lexend_Deca({
   subsets: ["latin"],
@@ -93,7 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          bodoni.variable,
+          display.variable,
           lexendDeca.variable
         )}
       >

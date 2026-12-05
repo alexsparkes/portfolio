@@ -101,7 +101,7 @@ export const Hero = () => {
     >
       <div className="wrap w-full">
         {/* The name sits beneath the fog */}
-        <h1 className="relative z-0 bodoni uppercase leading-[0.9] tracking-[-0.03em]">
+        <h1 className="relative z-0 type-display uppercase leading-[0.9] tracking-[-0.03em]">
           <span className="sr-only">Alex Sparkes</span>
           <span aria-hidden className="block">
             {cells.map((line, li) => (

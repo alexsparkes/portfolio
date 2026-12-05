@@ -18,7 +18,7 @@ export const Lost = () => {
       <div className="wrap w-full">
         <p
           aria-hidden
-          className="bodoni relative z-0 select-none text-[clamp(7rem,30vw,22rem)] leading-[0.8] tracking-[-0.04em] text-foreground/90"
+          className="type-display relative z-0 select-none text-[clamp(7rem,30vw,22rem)] leading-[0.8] tracking-[-0.04em] text-foreground/90"
         >
           404
         </p>

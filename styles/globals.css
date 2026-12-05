@@ -174,8 +174,16 @@
   font-family: var(--font-lexend-deca);
 }
 
-.bodoni {
-  font-family: var(--font-bodoni);
+/*
+  Display face: Archivo at its narrowest width and heavy weight. Unlayered,
+  so its tracking wins over per-component tracking utilities written for the
+  old serif.
+*/
+.type-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 62%;
+  letter-spacing: -0.005em;
 }
 
 html {
@@ -261,12 +269,14 @@ html {
   padding-block: clamp(4rem, 9vw, 7.5rem);
 }
 
-/* Section heading (Bodoni) */
+/* Section heading (display face) */
 @utility t-section {
-  font-family: var(--font-bodoni);
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 62%;
   font-size: clamp(2.5rem, 6vw, 4.5rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 

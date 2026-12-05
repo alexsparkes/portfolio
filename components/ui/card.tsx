@@ -32,6 +32,7 @@ export const Card: FC<CardProps> = ({
   priority = false,
 }) => {
   const lead = variant === "lead";
+  const archived = status === "Archived";
   const meta = [status, year].filter(Boolean);
 
   return (
@@ -66,7 +67,10 @@ export const Card: FC<CardProps> = ({
               ? "(min-width: 1024px) 40vw, (min-width: 768px) 55vw, 95vw"
               : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 95vw"
           }
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className={cn(
+            "object-cover transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+            archived && "grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
+          )}
         />
       </div>
 
@@ -83,7 +87,7 @@ export const Card: FC<CardProps> = ({
         )}
         <h3
           className={cn(
-            "bodoni leading-[1.05] tracking-tight pr-10",
+            "type-display leading-[1.05] tracking-tight pr-10",
             "underline decoration-transparent decoration-1 underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-foreground motion-reduce:transition-none",
             lead ? "text-4xl md:text-5xl" : "text-3xl"
           )}

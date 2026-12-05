@@ -30,13 +30,14 @@ const NAME = "ALEX SPARKES";
 const LINE = "Developer, Co-Founder of Heuro Studios · Hull, UK";
 
 export default async function OpengraphImage() {
-  const [bodoni, lexend] = await Promise.all([
-    loadGoogleFont("Libre+Bodoni", NAME),
+  const [display, lexend] = await Promise.all([
+    // Satori renders static fonts only, so the condensed look comes from Archivo Narrow.
+    loadGoogleFont("Archivo+Narrow:wght@700", NAME),
     loadGoogleFont("Lexend+Deca", LINE),
   ]);
 
   const fonts = [
-    ...(bodoni ? [{ name: "Bodoni", data: bodoni, style: "normal" as const, weight: 400 as const }] : []),
+    ...(display ? [{ name: "Display", data: display, style: "normal" as const, weight: 700 as const }] : []),
     ...(lexend ? [{ name: "Lexend", data: lexend, style: "normal" as const, weight: 400 as const }] : []),
   ];
 
@@ -65,10 +66,10 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              fontFamily: bodoni ? "Bodoni" : "serif",
-              fontSize: 150,
+              fontFamily: display ? "Display" : "sans-serif",
+              fontSize: 168,
               lineHeight: 0.9,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.005em",
             }}
           >
             {NAME}

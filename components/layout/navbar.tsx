@@ -100,7 +100,7 @@ export const Navbar = () => {
             className="group -ml-1 flex items-center gap-3 rounded-md px-1 text-foreground"
           >
             <Logo className="h-8 w-auto" />
-            <span className="bodoni hidden text-xl leading-none tracking-[-0.01em] sm:inline">
+            <span className="type-display hidden text-xl leading-none tracking-[-0.01em] sm:inline">
               Alex Sparkes
             </span>
           </Link>
@@ -197,7 +197,7 @@ export const Navbar = () => {
                 onClick={() => setMobileOpen(false)}
               >
                 <Logo className="h-8 w-auto" />
-                <span className="bodoni text-xl leading-none">Alex Sparkes</span>
+                <span className="type-display text-xl leading-none">Alex Sparkes</span>
               </Link>
               <button
                 type="button"
@@ -225,7 +225,7 @@ export const Navbar = () => {
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       aria-current={isCurrent(item.href) ? "page" : undefined}
-                      className={`bodoni block py-4 text-5xl leading-none tracking-[-0.02em] transition-colors ${
+                      className={`type-display block py-4 text-5xl leading-none tracking-[-0.02em] transition-colors ${
                         isCurrent(item.href) ? "text-foreground" : "text-foreground/70 hover:text-foreground"
                       }`}
                     >

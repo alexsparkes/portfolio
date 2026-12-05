@@ -2,13 +2,14 @@
 import "@/styles/globals.css";
 import { Button } from "@/components/ui/button";
 import { RotateCcw } from "lucide-react";
-import { Libre_Bodoni, Lexend_Deca } from "next/font/google";
+import { Archivo, Lexend_Deca } from "next/font/google";
 
 // global-error replaces the root layout, so it loads its own fonts.
-const bodoni = Libre_Bodoni({
+const display = Archivo({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bodoni",
+  weight: "variable",
+  axes: ["wdth"],
+  variable: "--font-display",
 });
 const lexendDeca = Lexend_Deca({
   subsets: ["latin"],
@@ -24,14 +25,14 @@ export default function GlobalError({
   return (
     <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
       <body
-        className={`${bodoni.variable} ${lexendDeca.variable} min-h-screen bg-background font-sans antialiased`}
+        className={`${display.variable} ${lexendDeca.variable} min-h-screen bg-background font-sans antialiased`}
       >
         {/* Kept deliberately simple (no WebGL): this page must render even when things are broken. */}
         <main className="flex min-h-screen flex-col justify-center py-16">
           <div className="wrap w-full">
             <p
               aria-hidden
-              className="bodoni select-none text-[clamp(6rem,24vw,18rem)] leading-[0.8] tracking-[-0.04em] text-foreground/90"
+              className="type-display select-none text-[clamp(6rem,24vw,18rem)] leading-[0.8] tracking-[-0.04em] text-foreground/90"
             >
               Oops
             </p>

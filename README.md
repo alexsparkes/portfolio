@@ -9,7 +9,7 @@ Source for [alexspark.es](https://alexspark.es), the personal portfolio of Alex 
 - Tailwind CSS v4 (CSS-first config in `styles/globals.css`, PostCSS via `@tailwindcss/postcss`) with `tw-animate-css`
 - shadcn/ui-style primitives in `components/ui` built on Radix UI, `class-variance-authority`, `clsx` and `tailwind-merge`
 - Framer Motion, Lucide and Simple Icons, `next-themes` for light/dark mode
-- Fonts via `next/font/google` (Libre Bodoni, Lexend Deca)
+- Fonts via `next/font/google` (Archivo with its width axis, Lexend Deca)
 - Vercel Speed Insights and Umami for analytics
 - [Bun](https://bun.sh) as package manager, ESLint 9 flat config (`eslint-config-next`)
 

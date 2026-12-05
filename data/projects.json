@@ -132,42 +132,6 @@
     "link_label": "Try it"
   },
   {
-    "slug": "kaiso-ip",
-    "name": "Kaiso IP",
-    "description": "A reliable, modern take on the IP locator tool.",
-    "src": "/projects/ip.png",
-    "stack": [
-      "React",
-      "TypeScript",
-      "Tailwind CSS"
-    ],
-    "href": "https://ip.kaiso.one",
-    "github": "https://github.com/alexsparkes/kaiso-ip",
-    "featured": false,
-    "year": "2023",
-    "status": "Complete",
-    "detailed_description": "Kaiso IP is a clean, modern IP lookup tool that provides detailed information about any IP address. Built with performance and user experience in mind, it offers instant results with a beautiful, intuitive interface. The tool provides comprehensive geolocation data, ISP information, and security insights.",
-    "key_features": [
-      "Instant IP address lookup",
-      "Detailed geolocation information",
-      "ISP and organization details",
-      "Security threat analysis",
-      "IPv4 and IPv6 support",
-      "Clean, modern interface",
-      "Mobile-responsive design",
-      "Copy-to-clipboard functionality"
-    ],
-    "technical_highlights": [
-      "Built with TypeScript for type safety",
-      "Optimized API calls with caching",
-      "Error boundaries for graceful failure handling",
-      "Responsive design using Tailwind CSS",
-      "Fast loading with code splitting"
-    ],
-    "group": "side",
-    "link_label": "Try it"
-  },
-  {
     "slug": "scroll",
     "name": "Scroll",
     "description": "Scroll reinvents Wikipedia discovery with an endless, TikTok-inspired feed. Swipe to uncover the world's knowledge, one scroll at a time.",
@@ -202,6 +166,42 @@
       "Swipe gesture recognition with touch events",
       "Intelligent article summarization algorithm",
       "Responsive design optimized for mobile consumption"
+    ],
+    "group": "side",
+    "link_label": "Try it"
+  },
+  {
+    "slug": "kaiso-ip",
+    "name": "Kaiso IP",
+    "description": "A reliable, modern take on the IP locator tool.",
+    "src": "/projects/ip.png",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "href": "https://ip.kaiso.one",
+    "github": "https://github.com/alexsparkes/kaiso-ip",
+    "featured": false,
+    "year": "2023",
+    "status": "Archived",
+    "detailed_description": "Kaiso IP is a clean, modern IP lookup tool that provides detailed information about any IP address. Built with performance and user experience in mind, it offers instant results with a beautiful, intuitive interface. The tool provides comprehensive geolocation data, ISP information, and security insights.",
+    "key_features": [
+      "Instant IP address lookup",
+      "Detailed geolocation information",
+      "ISP and organization details",
+      "Security threat analysis",
+      "IPv4 and IPv6 support",
+      "Clean, modern interface",
+      "Mobile-responsive design",
+      "Copy-to-clipboard functionality"
+    ],
+    "technical_highlights": [
+      "Built with TypeScript for type safety",
+      "Optimized API calls with caching",
+      "Error boundaries for graceful failure handling",
+      "Responsive design using Tailwind CSS",
+      "Fast loading with code splitting"
     ],
     "group": "side",
     "link_label": "Try it"

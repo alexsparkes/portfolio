@@ -188,7 +188,7 @@ export const ProjectDetail: FC<ProjectDetailProps> = ({ project }) => {
               Next project{" "}
             </span>
             <span className="inline-flex max-w-full items-center gap-3">
-              <span className="bodoni relative break-words pb-1 text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] tracking-tight">
+              <span className="type-display relative break-words pb-1 text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.05] tracking-tight">
                 {next.name}
                 <span
                   aria-hidden
