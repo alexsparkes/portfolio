@@ -65,8 +65,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div className="pt-20">
+    <main id="main">
       <ProjectDetail project={project} />
-    </div>
+    </main>
   );
 }

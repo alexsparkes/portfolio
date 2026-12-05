@@ -1,20 +1,27 @@
 import { Gallery } from "@/components/sections/gallery";
 import type { Metadata } from "next";
+import meta from "@/data/gallery-meta.json";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Explore my photography gallery featuring moments captured from around the world.",
+    `Photos Alex Sparkes took in Spain and the UK. All ${meta.photos} he's published are on ${meta.platform}, free for anyone to use.`,
   alternates: {
     canonical: "/gallery",
   },
-  keywords: ["Photography", "Travel Photos", "Alex Sparkes Gallery"],
+  keywords: [
+    "Photography",
+    "Travel Photos",
+    "Alex Sparkes Gallery",
+    "Mue Photos",
+    "Alex Sparkes Mue Photos",
+  ],
 };
 
 export default function GalleryPage() {
   return (
-    <div className="pt-20">
+    <main id="main">
       <Gallery />
-    </div>
+    </main>
   );
 }

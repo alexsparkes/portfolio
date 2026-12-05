@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Explore my portfolio of web development projects, showcasing full-stack applications built with modern technologies.",
+    "Projects by Alex Sparkes: SINSTRUCK, a co-op horror game, client websites built at Heuro Studios, and side projects like Mue Tab.",
   alternates: {
     canonical: "/work",
   },
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="pt-20">
-      <Work />
-    </div>
+    <main id="main">
+      <Work standalone />
+    </main>
   );
 }

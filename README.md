@@ -1,221 +1,56 @@
-<!-- Improved compatibility of back to top link: See: https://github.com/alexsparkes/portfoliopull/73 -->
+# Alex Sparkes - Portfolio
 
-<a id="readme-top"></a>
+Source for [alexspark.es](https://alexspark.es), the personal portfolio of Alex Sparkes, co-founder and CTO of Heuro Studios.
 
-<!--
-*** Thanks for checking out the Best-README-Template. If you have a suggestion
-*** that would make this better, please fork the repo and create a pull request
-*** or simply open an issue with the tag "enhancement".
-*** Don't forget to give the project a star!
-*** Thanks again! Now go create something AMAZING! :D
--->
+## Stack
 
-<!-- PROJECT SHIELDS -->
-<!--
-*** I'm using markdown "reference style" links for readability.
-*** Reference links are enclosed in brackets [ ] instead of parentheses ( ).
-*** See the bottom of this document for the declaration of the reference variables
-*** for contributors-url, forks-url, etc. This is an optional, concise syntax you may use.
-*** https://www.markdownguide.org/basic-syntax/#reference-style-links
--->
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack) and React 19
+- TypeScript 6 (strict)
+- Tailwind CSS v4 (CSS-first config in `styles/globals.css`, PostCSS via `@tailwindcss/postcss`) with `tw-animate-css`
+- shadcn/ui-style primitives in `components/ui` built on Radix UI, `class-variance-authority`, `clsx` and `tailwind-merge`
+- Framer Motion, Lucide and Simple Icons, `next-themes` for light/dark mode
+- Fonts via `next/font/google` (Libre Bodoni, Lexend Deca)
+- Vercel Speed Insights and Umami for analytics
+- [Bun](https://bun.sh) as package manager, ESLint 9 flat config (`eslint-config-next`)
 
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
-[![LinkedIn][linkedin-shield]][linkedin-url]
+## Getting started
 
-<!-- PROJECT LOGO -->
-<br />
-<div align="center">
-  <a href="https://github.com/alexsparkes/portfolio">
-    <img src="assets/logo_light.png#gh-light-mode-only" alt="Logo" width="80" height="80">
-    <img src="assets/logo_dark.png#gh-dark-mode-only" alt="Logo" width="80" height="80">
-  </a>
+Requires Node.js 20.9 or newer and Bun.
 
-  <h3 align="center">Portfolio Website</h3>
+```sh
+bun install
+bun dev
+```
 
-  <p align="center">
-    Alex Sparkes' Portfolio Website
-    <br />
-    <br />
-    <a href="https://alexspark.es">View Website</a>
-    ·
-    <a href="https://github.com/alexsparkes/portfolioissues/new?labels=bug&template=bug-report---.md">Report Bug</a>
-  </p>
-</div>
+The dev server runs at http://localhost:3000.
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+## Scripts
 
-<!-- ABOUT THE PROJECT
-## About The Project
+| Script              | What it does                                        |
+| ------------------- | --------------------------------------------------- |
+| `bun dev`           | Start the dev server                                |
+| `bun run build`     | Production build                                    |
+| `bun start`         | Serve the production build                          |
+| `bun run lint`      | Run ESLint (`lint:fix` to auto-fix)                 |
+| `bun run typecheck` | Type-check with `tsc --noEmit`                      |
+| `bun run analyze`   | Open Next's Turbopack bundle analyzer               |
 
-[![Product Name Screen Shot][product-screenshot]](https://example.com)
+## Structure
 
-There are many great README templates available on GitHub; however, I didn't find one that really suited my needs so I created this enhanced one. I want to create a README template so amazing that it'll be the last one you ever need -- I think this is it.
+```
+app/            Routes: home, /work, /work/[slug], /work/company/[slug], /gallery
+                plus robots.ts, sitemap.ts, manifest.ts, icon.tsx, apple-icon.tsx, opengraph-image.tsx, not-found.tsx, global-error.tsx
+components/     layout/ (navbar, footer), sections/ (page sections), ui/ (primitives)
+data/           JSON content: projects, experience, gallery
+lib/            Shared helpers (cn)
+public/         Static images and logos
+styles/         globals.css (Tailwind theme and tokens)
+```
 
-Here's why:
-* Your time should be focused on creating something amazing. A project that solves a problem and helps others
-* You shouldn't be doing the same tasks over and over like creating a README from scratch
-* You should implement DRY principles to the rest of your life :smile:
+Content lives in `data/*.json`. Adding an entry to `projects.json` or `experience.json` (each with a unique `slug`) creates its detail page and adds it to the sitemap automatically at build time.
 
-Of course, no one template will serve all projects since your needs may be different. So I'll be adding more in the near future. You may also suggest changes by forking this repo and creating a pull request or opening an issue. Thanks to all the people have contributed to expanding this template!
-
-Use the `BLANK_README.md` to get started.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
--->
-
-### Built With
-
-- [![Next][Next.js]][Next-url]
-- [![React][React.js]][React-url]
-- [![Taiwlind][tailwind.css]][tailwind-url]
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- GETTING STARTED -->
-
-## Getting Started
-
-This is how to get a local copy of the portfolio website up and running.
-
-### Installation
-
-1. Clone the repo
-   ```sh
-   git clone https://github.com/alexsparkes/portfolio.git
-   ```
-2. Install bun packages
-   ```sh
-   bun i
-   ```
-3. Start the local host server
-   ```sh
-   bun dev
-   ```
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- USAGE EXAMPLES
-
-## Usage
-
-Use this space to show useful examples of how a project can be used. Additional screenshots, code examples and demos work well in this space. You may also link to more resources.
-
-_For more examples, please refer to the [Documentation](https://example.com)_
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- CONTRIBUTING -->
-
-## Contributing
-
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-Don't forget to give the project a star! Thanks again!
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- LICENSE -->
-
-<!--## License
-
-Distributed under the MIT License. See `LICENSE.txt` for more information.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- CONTACT -->
+Remote images are served through `next/image`; allowed hosts are listed in `next.config.mjs` (`images.remotePatterns`).
 
 ## Contact
 
 Alex Sparkes - [@alexmsparkes](https://x.com/alexmsparkes) - alexsparkes@gmail.com
-
-Project Link: [https://github.com/alexsparkes/portfolio](https://github.com/alexsparkes/portfolio)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- ACKNOWLEDGMENTS -->
-
-<!--## Acknowledgments
-
-Use this space to list resources you find helpful and would like to give credit to. I've included a few of my favorites to kick things off!
-
-- [Choose an Open Source License](https://choosealicense.com)
-- [GitHub Emoji Cheat Sheet](https://www.webpagefx.com/tools/emoji-cheat-sheet)
-- [Malven's Flexbox Cheatsheet](https://flexbox.malven.co/)
-- [Malven's Grid Cheatsheet](https://grid.malven.co/)
-- [Img Shields](https://shields.io)
-- [GitHub Pages](https://pages.github.com)
-- [Font Awesome](https://fontawesome.com)
-- [React Icons](https://react-icons.github.io/react-icons/search)
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-
-[contributors-shield]: https://img.shields.io/github/contributors/alexsparkes/portfolio.svg?style=for-the-badge
-[contributors-url]: https://github.com/alexsparkes/portfoliographs/contributors
-[forks-shield]: https://img.shields.io/github/forks/alexsparkes/portfolio.svg?style=for-the-badge
-[forks-url]: https://github.com/alexsparkes/portfolionetwork/members
-[stars-shield]: https://img.shields.io/github/stars/alexsparkes/portfolio.svg?style=for-the-badge
-[stars-url]: https://github.com/alexsparkes/portfoliostargazers
-[issues-shield]: https://img.shields.io/github/issues/alexsparkes/portfolio.svg?style=for-the-badge
-[issues-url]: https://github.com/alexsparkes/portfolioissues
-[license-shield]: https://img.shields.io/github/license/alexsparkes/portfolio.svg?style=for-the-badge
-[license-url]: https://github.com/alexsparkes/portfolioblob/master/LICENSE.txt
-[linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/alex-sparkes
-[product-screenshot]: images/screenshot.png
-[tailwind.css]: https://img.shields.io/badge/tailwindcss-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=white
-[tailwind-url]: https://tailwindcss.com/
-[Next.js]: https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
-[Next-url]: https://nextjs.org/
-[React.js]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[React-url]: https://reactjs.org/
-[Vue.js]: https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D
-[Vue-url]: https://vuejs.org/
-[Angular.io]: https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white
-[Angular-url]: https://angular.io/
-[Svelte.dev]: https://img.shields.io/badge/Svelte-4A4A55?style=for-the-badge&logo=svelte&logoColor=FF3E00
-[Svelte-url]: https://svelte.dev/
-[Laravel.com]: https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
-[Laravel-url]: https://laravel.com
-[Bootstrap.com]: https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white
-[Bootstrap-url]: https://getbootstrap.com
-[JQuery.com]: https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white
-[JQuery-url]: https://jquery.com

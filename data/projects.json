@@ -1,18 +1,118 @@
 [
   {
+    "slug": "sinstruck",
+    "name": "SINSTRUCK",
+    "description": "A 2-4 player co-op horror game where the environment is the threat. No creature, no chase, just a hostile world and a radio that isn't always telling the truth.",
+    "src": "/projects/sinstruck/shot-3.jpg",
+    "stack": [
+      "Unity",
+      "C#",
+      "Steam"
+    ],
+    "href": "https://sinstruck.com",
+    "featured": true,
+    "year": "Windows & macOS",
+    "status": "Coming soon on Steam",
+    "detailed_description": "SINSTRUCK is Heuro Studios' original game: a co-op horror survival game for two to four players set on a hostile, natural planet. Survival is harm, and harm is judged. I lead the technical side, from networked gameplay and proximity voice with a radio that can't always be trusted, to performance work and the Steam release pipeline for Windows and Mac.",
+    "key_features": [
+      "Online co-op for 2 to 4 players, plus single-player",
+      "Proximity voice chat plus an unreliable radio",
+      "A hostile environment instead of a chasing monster",
+      "Windows and macOS builds"
+    ],
+    "technical_highlights": [
+      "Unity networking with a shared Windows and Mac Steam depot",
+      "Scripted build and upload pipeline to Steam",
+      "Profiling-led optimisation of skinned meshes and vegetation animation",
+      "Custom fog, lighting and post-processing look"
+    ],
+    "group": "game",
+    "steam_url": "https://store.steampowered.com/app/5123980/SINSTRUCK/",
+    "link_label": "Official site",
+    "gallery": [
+      "/projects/sinstruck/key-art.jpg",
+      "/projects/sinstruck/shot-1.jpg",
+      "/projects/sinstruck/shot-2.jpg",
+      "/projects/sinstruck/shot-4.jpg",
+      "/projects/sinstruck/shot-5.jpg",
+      "/projects/sinstruck/shot-7.jpg"
+    ]
+  },
+  {
+    "slug": "peak-physio-and-injection",
+    "name": "Peak Physio and Injection",
+    "description": "A fast, modern website for a physiotherapy and injection clinic, built for Peak Health Group Ltd.",
+    "src": "https://cdn.heuro.studio/landing/projects/60e536b2-fd5e-40d4-9ebb-b80226dfb69d_screenshot_2026-08-03_at_15.33.04.png",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudflare"
+    ],
+    "href": "https://peakphysioandinjection.com",
+    "featured": false,
+    "year": "2026",
+    "status": "Live",
+    "detailed_description": "A client website built through Heuro Studios for James at Peak Health Group Ltd. It runs on Next.js and is deployed on Cloudflare for speed and reliability.",
+    "key_features": [
+      "Responsive, accessible design",
+      "Service and booking information front and centre",
+      "Fast global delivery"
+    ],
+    "technical_highlights": [
+      "Next.js and TypeScript",
+      "Tailwind CSS styling",
+      "Deployed on Cloudflare"
+    ],
+    "group": "client",
+    "link_label": "Visit the site"
+  },
+  {
+    "slug": "calvella-costumes",
+    "name": "Calvella Costumes",
+    "description": "A custom Next.js platform and admin dashboard replacing an outdated Wix site for a Hull costume hire business.",
+    "src": "https://cdn.heuro.studio/landing/projects/calvella-costumes.png",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "href": "https://costumehirehull.co.uk",
+    "featured": false,
+    "year": "2026",
+    "status": "Live",
+    "detailed_description": "Calvella School of Performing Arts needed more than their old Wix site could do. Heuro Studios rebuilt their costume hire web presence as a custom Next.js site with a purpose-built admin dashboard for managing the catalogue.",
+    "key_features": [
+      "Costume hire catalogue",
+      "Purpose-built admin dashboard",
+      "Full replacement of the previous Wix site"
+    ],
+    "technical_highlights": [
+      "Next.js and TypeScript",
+      "Tailwind CSS",
+      "Custom admin tooling instead of a site-builder"
+    ],
+    "group": "client",
+    "link_label": "Visit the site"
+  },
+  {
     "slug": "mue-tab",
     "name": "Mue Tab",
-    "description": "Mue Tab is a customizable new tab extension that transforms your browsing experience. Enjoy stunning backgrounds, motivational quotes, and useful widgets like to-do lists and weather updates. Personalize your tab with themes and productivity tools to make every new tab inspiring and efficient.",
+    "description": "A customisable new tab extension with stunning backgrounds, quotes and widgets like to-do lists and weather.",
     "src": "/projects/muetab.png",
-    "stack": ["React", "Javascript", "SASS"],
+    "stack": [
+      "React",
+      "JavaScript",
+      "Sass"
+    ],
     "href": "https://muetab.com",
     "github": "https://github.com/mue/mue",
-    "featured": true,
-    "year": "2020-2024",
+    "featured": false,
+    "year": "2020 - Present",
     "status": "Active",
-    "detailed_description": "Mue Tab started as a simple idea: make every new tab page beautiful and functional. What began as a personal project has grown into a popular browser extension with thousands of users worldwide. The extension offers a completely customizable experience with stunning photography, useful widgets, and productivity features.",
+    "detailed_description": "Mue Tab started as a simple idea: make every new tab page beautiful and functional. What began as a personal project has grown into a popular browser extension with thousands of users worldwide and over 700 stars on GitHub. The extension offers a completely customisable experience with stunning photography, useful widgets, and productivity features.",
     "key_features": [
-      "Customizable backgrounds from multiple sources",
+      "Customisable backgrounds from multiple sources",
       "Weather widget with location detection",
       "To-do list with local storage",
       "Quick links for frequently visited sites",
@@ -27,14 +127,20 @@
       "Responsive design that works across all screen sizes",
       "Privacy-focused design with local data storage",
       "Extensive customization options with live preview"
-    ]
+    ],
+    "group": "side",
+    "link_label": "Try it"
   },
   {
     "slug": "kaiso-ip",
     "name": "Kaiso IP",
     "description": "A reliable, modern take on the IP locator tool.",
     "src": "/projects/ip.png",
-    "stack": ["React", "TypeScript", "Tailwind CSS"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "href": "https://ip.kaiso.one",
     "github": "https://github.com/alexsparkes/kaiso-ip",
     "featured": false,
@@ -57,17 +163,23 @@
       "Error boundaries for graceful failure handling",
       "Responsive design using Tailwind CSS",
       "Fast loading with code splitting"
-    ]
+    ],
+    "group": "side",
+    "link_label": "Try it"
   },
   {
     "slug": "scroll",
     "name": "Scroll",
     "description": "Scroll reinvents Wikipedia discovery with an endless, TikTok-inspired feed. Swipe to uncover the world's knowledge, one scroll at a time.",
     "src": "/projects/scroll.png",
-    "stack": ["React", "TypeScript", "Tailwind CSS"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "href": "https://scroll.alexspark.es",
     "github": "https://github.com/alexsparkes/scroll",
-    "featured": true,
+    "featured": false,
     "year": "2024",
     "status": "Active",
     "detailed_description": "Scroll transforms how people discover Wikipedia content by presenting articles in an endless, swipeable feed similar to TikTok. This innovative approach makes learning addictive and fun, encouraging users to explore topics they might never have searched for. The app curates interesting articles and presents them in bite-sized, engaging formats.",
@@ -90,6 +202,8 @@
       "Swipe gesture recognition with touch events",
       "Intelligent article summarization algorithm",
       "Responsive design optimized for mobile consumption"
-    ]
+    ],
+    "group": "side",
+    "link_label": "Try it"
   }
 ]

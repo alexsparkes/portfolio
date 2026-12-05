@@ -2,23 +2,19 @@ import "@/styles/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
-import { ReactNode } from "react";
+import Script from "next/script";
+import type { ReactNode } from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import { Advent_Pro, Libre_Bodoni, Lexend_Deca } from "next/font/google";
+import { Libre_Bodoni, Lexend_Deca } from "next/font/google";
 
 const bodoni = Libre_Bodoni({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-bodoni",
 });
-const adventPro = Advent_Pro({
-  subsets: ["latin"],
-  variable: "--font-advent-pro",
-});
-
 const lexendDeca = Lexend_Deca({
   subsets: ["latin"],
   variable: "--font-lexend-deca",
@@ -32,29 +28,15 @@ export const metadata: Metadata = {
   },
   description:
     "Portfolio of Alex Sparkes, software developer and co-founder of Heuro Studios.",
-  keywords: [
-    "Alex Sparkes",
-    "Full Stack Developer",
-    "TypeScript",
-    "Next.js",
-    "Web Development Portfolio",
-    "UK Developer",
-    "Heuro Studios",
-    "Game Developer",
-  ],
   authors: [{ name: "Alex Sparkes", url: "https://alexspark.es" }],
   creator: "Alex Sparkes",
   publisher: "Alex Sparkes",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "Alex Sparkes - Portfolio",
     description:
       "Portfolio of Alex Sparkes, software developer and co-founder of Heuro Studios.",
     type: "website",
     locale: "en_GB",
-    url: "/",
     siteName: "Alex Sparkes - Portfolio",
   },
   twitter: {
@@ -65,13 +47,13 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Alex Sparkes, software developer and co-founder of Heuro Studios.",
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fefae1",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ecede8" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -80,7 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     "@type": "Person",
     name: "Alex Sparkes",
     url: "https://alexspark.es",
-    jobTitle: "Co-Founder & CTO",
+    jobTitle: "Co-Founder",
     email: "mailto:alexsparkes@gmail.com",
     sameAs: [
       "https://github.com/alexsparkes",
@@ -99,67 +81,46 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <>
-      <html lang="en" suppressHydrationWarning>
-        <head>
-          <link
-            rel="preconnect"
-            href="https://fonts.googleapis.com"
-            crossOrigin="anonymous"
-          />
-          <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossOrigin="anonymous"
-          />
-          <link
-            rel="preconnect"
-            href="https://cloud.umami.is"
-            crossOrigin="anonymous"
-          />
-          <link
-            rel="preconnect"
-            href="https://cdn.muetab.com"
-            crossOrigin="anonymous"
-          />
-          <link
-            rel="preconnect"
-            href="https://i.scdn.co"
-            crossOrigin="anonymous"
-          />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(structuredData),
-            }}
-          />
-        </head>
-        <body
-          className={cn(
-            "min-h-screen bg-background font-sans antialiased scroll-smooth	",
-            bodoni.variable,
-            adventPro.variable,
-            lexendDeca.variable
-          )}
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+      </head>
+      <body
+        className={cn(
+          "min-h-screen bg-background font-sans antialiased",
+          bodoni.variable,
+          lexendDeca.variable
+        )}
+      >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
         >
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
+          <a
+            href="#main"
+            className="lexend sr-only z-[70] rounded-md bg-foreground px-4 py-2 text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
           >
-            <Navbar />
-            {children}
-            <Footer />
-          </ThemeProvider>
-          <SpeedInsights />
-          <script
-            defer
-            src="https://cloud.umami.is/script.js"
-            data-website-id="d3d9c5ac-fa9b-4b75-87fb-d7328affac4c"
-          ></script>
-        </body>
-      </html>
-    </>
+            Skip to content
+          </a>
+          <Navbar />
+          {children}
+          <Footer />
+        </ThemeProvider>
+        <SpeedInsights />
+        <Script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="d3d9c5ac-fa9b-4b75-87fb-d7328affac4c"
+          strategy="afterInteractive"
+        />
+      </body>
+    </html>
   );
 }

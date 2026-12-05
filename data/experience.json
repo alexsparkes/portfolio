@@ -2,13 +2,49 @@
   {
     "company": "Heuro Studios Limited",
     "slug": "heuro-studios",
-    "role": "Co-Founder & CTO",
+    "role": "Co-Founder",
     "duration": "2026 - Present",
     "location": "Hull, UK",
     "description": "Co-founded a games and immersive digital experiences studio, running three tracks: original game development, immersive heritage and cultural technology, and client web development. Lead technical direction and delivery across all three.",
-    "logo": "/companies/heuro-studios.png",
+    "logo": "/companies/heuro-studios.svg",
+    "logoFill": true,
     "website": "https://heuro.studio",
-    "projects": [],
+    "projects": [
+      {
+        "name": "SINSTRUCK",
+        "description": "A 2-4 player co-op horror game where the environment is the threat. No creature, no chase, just a hostile world and a radio that isn't always telling the truth.",
+        "url": "https://sinstruck.com",
+        "technologies": [
+          "Unity",
+          "C#",
+          "Steam"
+        ],
+        "slug": "sinstruck"
+      },
+      {
+        "name": "Peak Physio and Injection",
+        "description": "A fast, modern website for a physiotherapy and injection clinic, built for Peak Health Group Ltd.",
+        "url": "https://peakphysioandinjection.com",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Cloudflare"
+        ],
+        "slug": "peak-physio-and-injection"
+      },
+      {
+        "name": "Calvella Costumes",
+        "description": "A custom Next.js platform and admin dashboard replacing an outdated Wix site for a Hull costume hire business.",
+        "url": "https://costumehirehull.co.uk",
+        "technologies": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "slug": "calvella-costumes"
+      }
+    ],
     "responsibilities": [
       "Set technical direction across original game development, immersive/heritage technology, and client web development",
       "Design and build production web applications for client and studio use",
@@ -16,6 +52,8 @@
       "Collaborate with co-founders on studio strategy, funding, and partnerships"
     ],
     "technologies": [
+      "Unity",
+      "C#",
       "TypeScript",
       "Next.js",
       "React",
@@ -31,7 +69,7 @@
     "role": "Software Developer",
     "duration": "2024 - 2026",
     "location": "Hull, UK",
-    "description": "Developing educational web applications for immersive experiences and creating website for brand presence.",
+    "description": "Developed educational web applications for immersive experiences, a Vue.js dashboard, and the company's Nuxt website.",
     "logo": "/visr-logo-red.svg",
     "website": "https://visrdynamics.com",
     "projects": [
@@ -55,15 +93,21 @@
         "name": "design.stage.online",
         "description": "Design tools and resources for stage professionals",
         "url": "https://design.stage.online",
-        "technologies": ["Vue.js", "Typescript", "Babylon", "Sass", "Git"]
+        "technologies": [
+          "Vue.js",
+          "Typescript",
+          "Babylon",
+          "Sass",
+          "Git"
+        ]
       }
     ],
     "responsibilities": [
-      "Developed and maintained the company dashboard using React and Next.js",
-      "Built responsive landing pages optimized for performance",
-      "Implemented user authentication and authorization systems",
-      "Collaborated with design team to create pixel-perfect UI components",
-      "Optimized application performance and user experience"
+      "Developed and maintained the company dashboard in Vue.js",
+      "Built the company website in Nuxt, optimised for performance",
+      "Implemented user authentication and authorisation systems",
+      "Collaborated with the design team to create pixel-perfect UI components",
+      "Optimised application performance and user experience"
     ],
     "technologies": [
       "Vue.js",

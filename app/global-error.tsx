@@ -1,39 +1,59 @@
 "use client";
-import detective from "@/public/detective.svg";
-import Link from "next/link";
-import Image from "next/image";
+import "@/styles/globals.css";
 import { Button } from "@/components/ui/button";
-import { MoveRight } from "lucide-react";
+import { RotateCcw } from "lucide-react";
+import { Libre_Bodoni, Lexend_Deca } from "next/font/google";
+
+// global-error replaces the root layout, so it loads its own fonts.
+const bodoni = Libre_Bodoni({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bodoni",
+});
+const lexendDeca = Lexend_Deca({
+  subsets: ["latin"],
+  variable: "--font-lexend-deca",
+});
 
 export default function GlobalError({
-  error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
   return (
-    <html>
-      <body>
-        <div className="min-h-screen grid place-items-center">
-          <section className="flex lg:flex-row flex-col justify-center gap-10 items-center">
-            <Image src={detective} alt="Detective" />
-            <div>
-              <h1 className="bodoni text-6xl">404</h1>
-              <p className="lexend">
-                Appears you&apos;ve taken a wrong turn....
-              </p>
-              <Button
-                className="mt-3 lexend gap-3 group"
-                size="lg"
-                onClick={() => reset()}
-              >
-                Try Again
-                <MoveRight className="w-4 h-4 group-hover:translate-x-1 transition-all duration-300" />
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
+      <body
+        className={`${bodoni.variable} ${lexendDeca.variable} min-h-screen bg-background font-sans antialiased`}
+      >
+        {/* Kept deliberately simple (no WebGL): this page must render even when things are broken. */}
+        <main className="flex min-h-screen flex-col justify-center py-16">
+          <div className="wrap w-full">
+            <p
+              aria-hidden
+              className="bodoni select-none text-[clamp(6rem,24vw,18rem)] leading-[0.8] tracking-[-0.04em] text-foreground/90"
+            >
+              Oops
+            </p>
+            <div className="hairline mt-8 border-t" />
+            <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <h1 className="t-section">Something broke</h1>
+                <p className="t-body mt-4 text-muted-foreground">
+                  That one&apos;s on me, not you. Try again, and if it keeps happening, the
+                  rest of the site should still work.
+                </p>
+              </div>
+              <Button className="lexend group gap-2 self-start lg:self-auto" size="lg" onClick={() => reset()}>
+                <RotateCcw
+                  aria-hidden
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-45 motion-reduce:transition-none"
+                />
+                Try again
               </Button>
             </div>
-          </section>
-        </div>
+          </div>
+        </main>
       </body>
     </html>
   );

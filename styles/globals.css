@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -48,10 +49,6 @@
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
 
-  --font-sans:
-    var(--font-sans), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-
   @keyframes accordion-down {
     from {
       height: 0;
@@ -68,6 +65,14 @@
       height: 0;
     }
   }
+}
+
+/* Resolved where used (the body), because the next/font variable is set on
+   <body>, not :root. A plain @theme token would reference it too early. */
+@theme inline {
+  --font-sans:
+    var(--font-lexend-deca), ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
 /*
@@ -90,39 +95,43 @@
 
 @layer base {
   :root {
-    --background: 52, 94%, 94%;
+    --background: 72 12% 92%;
     --foreground: 0 0% 3.9%;
 
-    --card: 43, 82%, 89%;
+    --card: 77 12% 88%;
     --card-foreground: 0 0% 3.9%;
 
-    --popover: 0 0% 100%;
+    --popover: 72 14% 95%;
     --popover-foreground: 0 0% 3.9%;
 
     --primary: 0 0% 9%;
     --primary-foreground: 0 0% 98%;
 
-    --secondary: 0 0% 96.1%;
+    --secondary: 75 10% 86%;
     --secondary-foreground: 0 0% 9%;
 
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
+    --muted: 75 10% 86%;
+    --muted-foreground: 0 0% 34%;
 
-    --accent: 0 0% 96.1%;
+    --accent: 75 10% 86%;
     --accent-foreground: 0 0% 9%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
+    --border: 75 8% 80%;
+    --input: 75 8% 80%;
     --ring: 0 0% 3.9%;
 
     --radius: 0.5rem;
+
+    color-scheme: light;
   }
 
   .dark {
-    --background: 0, 0%, 0%;
+    color-scheme: dark;
+
+    --background: 0 0% 0%;
     --foreground: 0 0% 98%;
 
     --card: 0 0% 8%;
@@ -169,60 +178,175 @@
   font-family: var(--font-bodoni);
 }
 
-.text2 {
-  font-family: var(--font-advent-pro);
-  font-weight: 300;
-  color: #5c5cff;
-}
-
-.image-container {
-  position: relative;
-  width: 100%;
-  height: 0;
-  cursor: zoom-in;
-  padding-top: 100%;
-}
-
-.image-container.open {
-  cursor: zoom-out;
-}
-
-.image-container .shade {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: rgba(0, 0, 0, 0.9);
-}
-
-.image-container.open .shade {
-  pointer-events: auto;
-  opacity: 1;
-}
-
-.image-container img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-}
-
-.image-container.open img {
-  position: fixed;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  margin: auto;
-}
-
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 ::selection {
-  background: hsl(var(--card));
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+/* Browser surfaces, drawn from the palette */
+html {
+  caret-color: hsl(var(--foreground));
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+  Scrollbar: a slim ink pill on a clear track, no arrow buttons.
+  Chrome, Edge and Safari use the ::-webkit-scrollbar rules below. Chromium
+  ignores those as soon as the standard scrollbar-color/width properties are
+  set (and falls back to the stock Windows bar with arrows), so the standard
+  properties are scoped to Firefox only.
+*/
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--foreground) / 0.22);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--foreground) / 0.45);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: hsl(var(--foreground) / 0.6);
+}
+
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--foreground) / 0.3) transparent;
+  }
+}
+
+::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layout + type scale ---------------------------------------------------- */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Vertical rhythm shared by every home section */
+@utility section-y {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+/* Section heading (Bodoni) */
+@utility t-section {
+  font-family: var(--font-bodoni);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Sub heading (Lexend) */
+@utility t-sub {
+  font-family: var(--font-lexend-deca);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Body copy: capped measure, comfortable leading */
+@utility t-body {
+  font-family: var(--font-lexend-deca);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+/* Keyboard focus: one visible ring everywhere */
+:where(a, button, [role='button'], summary):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+/* Hairline that reads on both themes */
+.hairline {
+  border-color: hsl(var(--foreground) / 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Film grain ------------------------------------------------------------- */
+/* One fixed layer over the whole site. A static noise tile is shifted in
+   steps (cheap, compositor-only) instead of re-running an SVG filter each
+   frame. Dark: faint lift. Light: faint darkening via multiply. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  mix-blend-mode: multiply;
+  animation: grain 0.9s steps(6) infinite;
+  will-change: transform;
+}
+
+.dark body::after {
+  mix-blend-mode: screen;
+  opacity: 0.06;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-6%, 4%); }
+  33% { transform: translate(5%, -7%); }
+  50% { transform: translate(-3%, 8%); }
+  67% { transform: translate(7%, 2%); }
+  83% { transform: translate(-8%, -3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
 }

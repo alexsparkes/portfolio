@@ -71,8 +71,8 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
   }
 
   return (
-    <div className="pt-20">
+    <main id="main">
       <CompanyDetail company={company} />
-    </div>
+    </main>
   );
 }

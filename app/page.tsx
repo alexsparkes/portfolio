@@ -2,12 +2,13 @@ import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { Work } from "@/components/sections/work";
 import { Skills } from "@/components/sections/skills";
+import { Photography } from "@/components/sections/photography";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: { absolute: "Alex Sparkes, Developer and Co-Founder" },
   description:
-    "Alex Sparkes is a software developer and co-founder of Heuro Studios, based in Hull, UK. He has a passion for creating beautiful, functional websites and applications.",
+    "Alex Sparkes is a developer and co-founder of Heuro Studios in Hull, UK, building SINSTRUCK, a co-op horror game, alongside websites for clients.",
   alternates: {
     canonical: "/",
   },
@@ -22,11 +23,12 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
+    <main id="main">
       <Hero />
       <About />
       <Skills />
       <Work />
-    </>
+      <Photography />
+    </main>
   );
 }

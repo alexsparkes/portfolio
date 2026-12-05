@@ -1,36 +1,151 @@
-"use client";
-
-import { useState, useEffect } from "react";
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 
-export const Footer = () => {
-  const [year, setYear] = useState(new Date().getFullYear());
+const EMAIL = "hello@alexspark.es";
+const HEURO_CONTACT = "https://heuro.studio/contact";
 
-  useEffect(() => {
-    // Resyncs from the client's real clock in case the server-rendered
-    // year is stale (e.g. static page served across a year boundary).
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setYear(new Date().getFullYear());
-  }, []);
+// The CV link only appears once the PDF is actually in public/, so it never 404s.
+const CV_FILE = "Alex_Sparkes_CV.pdf";
+const HAS_CV = fs.existsSync(path.join(process.cwd(), "public", CV_FILE));
 
-  return (
-    <footer>
-      <div className="grid place-items-center bg-accent text-accent-foreground py-10">
-        <svg
-          width="35.25"
-          height="54"
-          viewBox="0 0 47 72"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="fill-primary"
-        >
-          <path d="M32.584 59.576C30.856 59.576 29.368 59.336 28.12 58.856C26.904 58.376 25.704 57.672 24.52 56.744L22.792 59H21.592V48.92H22.84C23.224 50.456 23.816 51.928 24.616 53.336C25.416 54.712 26.488 55.848 27.832 56.744C29.208 57.64 30.92 58.088 32.968 58.088C34.792 58.088 36.296 57.752 37.48 57.08C38.696 56.376 39.592 55.496 40.168 54.44C40.776 53.352 41.08 52.232 41.08 51.08C41.08 50.056 40.856 49.16 40.408 48.392C39.992 47.624 39.368 46.968 38.536 46.424C37.704 45.848 36.728 45.352 35.608 44.936C34.488 44.52 33.224 44.152 31.816 43.832C29.512 43.288 27.624 42.52 26.152 41.528C24.712 40.536 23.64 39.336 22.936 37.928C22.232 36.488 21.88 34.824 21.88 32.936C21.88 30.6 22.392 28.648 23.416 27.08C24.44 25.48 25.784 24.28 27.448 23.48C29.112 22.648 30.888 22.232 32.776 22.232C34.312 22.232 35.64 22.456 36.76 22.904C37.912 23.32 39.08 23.992 40.264 24.92L41.512 22.808H42.712V32.6L41.512 32.648C40.744 29.608 39.608 27.352 38.104 25.88C36.6 24.408 34.76 23.672 32.584 23.672C31.272 23.672 30.04 23.944 28.888 24.488C27.768 25.032 26.872 25.768 26.2 26.696C25.528 27.592 25.192 28.632 25.192 29.816C25.192 30.808 25.4 31.64 25.816 32.312C26.232 32.952 26.824 33.496 27.592 33.944C28.36 34.392 29.256 34.776 30.28 35.096C31.336 35.416 32.488 35.752 33.736 36.104C36.04 36.712 37.96 37.512 39.496 38.504C41.032 39.464 42.184 40.712 42.952 42.248C43.752 43.752 44.152 45.624 44.152 47.864C44.152 51.48 43.144 54.344 41.128 56.456C39.144 58.536 36.296 59.576 32.584 59.576Z" />
-          <path d="M23.944 43.28L15.112 16.88H14.92L14.584 15.488L16.888 7.232H18.328L30.376 43.28H23.944ZM0.232 44V42.8H11.752V44H0.232ZM9.592 32.672V31.472H25.144V32.672H9.592ZM18.184 44V42.8H34.648V44H18.184ZM4.36 43.28L16.888 7.232H18.328L15.4 15.488L5.944 43.28H4.36Z" />
-        </svg>
-        <span className="lexend">
-          © {year} Alex Sparkes. All rights reserved.
-        </span>
+const COLUMNS = [
+  {
+    title: "Site",
+    links: [
+      { href: "/work", label: "Work" },
+      { href: "/gallery", label: "Gallery" },
+      ...(HAS_CV ? [{ href: `/${CV_FILE}`, label: "CV", external: true }] : []),
+    ],
+  },
+  {
+    title: "Elsewhere",
+    links: [
+      { href: "https://github.com/alexsparkes", label: "GitHub", external: true },
+      { href: "https://www.linkedin.com/in/alex-sparkes/", label: "LinkedIn", external: true },
+      { href: "https://mue.photos/@alex-sparkes", label: "Mue Photos", external: true },
+      { href: "https://heuro.studio", label: "Heuro Studios", external: true },
+    ],
+  },
+];
+
+/** Footer words rest bare, darken and draw a 1px line under the word. */
+const footLink =
+  "group relative inline-flex items-center gap-1 py-1.5 text-foreground/70 transition-colors duration-150 hover:text-foreground";
+const underline =
+  "pointer-events-none absolute inset-x-0 bottom-0.5 h-px origin-left scale-x-0 bg-foreground transition-transform duration-200 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none";
+
+/**
+ * The close of every page: a sign-off with the email, two short columns,
+ * then the name set across the full width, sinking off the bottom edge
+ * into a soft glow. It bookends the hero's fog.
+ */
+export const Footer = () => (
+  <footer id="contact" className="relative isolate overflow-hidden border-t hairline">
+    <div className="wrap pt-20 sm:pt-28">
+      <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-24">
+        <div>
+          <h2 className="t-section">Say hello</h2>
+          <p className="t-body mt-5 text-muted-foreground">
+            Got a project or a business that needs a website? Start with Heuro Studios. If
+            you&apos;ve got a question for me, just send me an email.
+          </p>
+          <div className="mt-8 flex flex-col items-start gap-5">
+            <a
+              href={HEURO_CONTACT}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lexend group relative inline-flex items-center gap-2 text-xl text-foreground sm:text-2xl"
+            >
+              Start a project with Heuro Studios
+              <span className="sr-only"> (opens in a new tab)</span>
+              <ArrowUpRight
+                aria-hidden
+                className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+              />
+              <span
+                aria-hidden
+                className="absolute inset-x-0 -bottom-1 h-px bg-foreground/25 transition-colors group-hover:bg-foreground"
+              />
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="lexend group relative inline-flex items-center gap-2 text-lg text-foreground/80 transition-colors hover:text-foreground"
+            >
+              {EMAIL}
+              <span
+                aria-hidden
+                className="absolute inset-x-0 -bottom-1 h-px bg-foreground/20 transition-colors group-hover:bg-foreground"
+              />
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Footer" className="lexend grid grid-cols-2 gap-x-16 gap-y-10 text-base">
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h3 className="mb-4 text-sm font-semibold text-foreground">{col.title}</h3>
+              <ul className="space-y-1">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className={footLink}
+                      {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {l.label}
+                      {l.external && <span className="sr-only"> (opens in a new tab)</span>}
+                      <span aria-hidden className={underline} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </div>
-    </footer>
-  );
-};
+
+      <div className="lexend mt-20 flex flex-wrap items-center justify-between gap-4 border-t hairline pt-6 text-sm text-muted-foreground">
+        <p>
+          &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Alex Sparkes ·
+          Hull, UK
+        </p>
+        <a href="#top" className={`${footLink} text-muted-foreground`}>
+          Back to top
+          <ArrowUp aria-hidden className="h-4 w-4" />
+          <span aria-hidden className={underline} />
+        </a>
+      </div>
+    </div>
+
+    {/* The name, set across the wrap and sinking off the bottom into a glow */}
+    <div aria-hidden className="relative mt-16 select-none">
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[140%]"
+        style={{
+          background:
+            "radial-gradient(60% 75% at 50% 100%, hsl(var(--foreground) / 0.22), hsl(var(--foreground) / 0.06) 55%, transparent 80%)",
+        }}
+      />
+      <div className="wrap overflow-hidden">
+        <svg
+          viewBox="0 0 860 150"
+          className="bodoni block w-full translate-y-[9%] text-foreground"
+          role="presentation"
+        >
+          <text
+            x="0"
+            y="135"
+            textLength="860"
+            lengthAdjust="spacingAndGlyphs"
+            fill="currentColor"
+            style={{ fontSize: 170, letterSpacing: "-0.02em" }}
+          >
+            SPARKES
+          </text>
+        </svg>
+      </div>
+    </div>
+  </footer>
+);

@@ -16,6 +16,9 @@ import {
   SiSharp,
   SiVercel,
   SiRider,
+  SiUnity,
+  SiSteam,
+  SiRust,
   SiCloudflare,
 } from "@icons-pack/react-simple-icons";
 import { Code2 } from "lucide-react";
@@ -28,13 +31,22 @@ type Skill = {
 export const Skills: FC = () => {
   const categories: { title: string; items: Skill[] }[] = [
     {
+      title: "Games",
+      items: [
+        { name: "Unity", Icon: SiUnity },
+        { name: "C#", Icon: SiSharp },
+        { name: "Steamworks", Icon: SiSteam },
+      ],
+    },
+    {
       title: "Languages",
       items: [
-        { name: "JavaScript", Icon: SiJavascript },
-        { name: "TypeScript", Icon: SiTypescript },
-        { name: "Python", Icon: SiPython },
         { name: "C#", Icon: SiSharp },
+        { name: "TypeScript", Icon: SiTypescript },
+        { name: "JavaScript", Icon: SiJavascript },
+        { name: "Python", Icon: SiPython },
         { name: "Go", Icon: SiGo },
+        { name: "Rust", Icon: SiRust },
       ],
     },
     {
@@ -74,31 +86,34 @@ export const Skills: FC = () => {
 
   return (
     <section id="skills">
-      <div className="mx-auto lg:w-2/3 w-full py-10 px-5">
-        <h1 className="text-[50px] md:text-[75px] xl:text-[80px] bodoni">
-          Skills
-        </h1>
+      <div className="wrap section-y">
+        <h2 className="t-section">Skills</h2>
 
-        <div className="mt-6 flex flex-col gap-8">
+        <dl className="mt-10 border-t hairline">
           {categories.map((cat) => (
-            <div key={cat.title}>
-              <h2 className="lexend text-lg font-semibold text-foreground/90 mb-3">
+            <div
+              key={cat.title}
+              className="grid gap-3 border-b hairline py-6 md:grid-cols-[14rem_1fr] md:gap-10"
+            >
+              <dt className="lexend text-base font-semibold text-foreground">
                 {cat.title}
-              </h2>
-              <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3">
-                {cat.items.map(({ name, Icon }) => (
-                  <li
-                    key={name}
-                    className="px-3 py-2 bg-card rounded-full text-foreground/90 lexend text-sm border flex items-center gap-2"
-                  >
-                    <Icon aria-hidden className="w-4 h-4 text-foreground/80" />
-                    <span>{name}</span>
-                  </li>
-                ))}
-              </ul>
+              </dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {cat.items.map(({ name, Icon }) => (
+                    <li
+                      key={name}
+                      className="lexend flex items-center gap-2 rounded-full border border-foreground/20 px-3.5 py-1.5 text-sm text-foreground transition-colors duration-200 hover:border-foreground hover:bg-foreground hover:text-background motion-reduce:transition-none"
+                    >
+                      <Icon aria-hidden className="h-4 w-4" />
+                      <span>{name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

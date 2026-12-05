@@ -1,8 +1,9 @@
-// components/ui/Card.tsx
+// components/ui/card.tsx
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
+import { cn } from "@/lib/utils";
 
 interface CardProps {
   name: string;
@@ -11,6 +12,11 @@ interface CardProps {
   stack: string[];
   href: string;
   isInternal?: boolean;
+  /** "lead" = wide split card for the headline project, "default" = stacked */
+  variant?: "default" | "lead";
+  year?: string;
+  status?: string;
+  priority?: boolean;
 }
 
 export const Card: FC<CardProps> = ({
@@ -20,38 +26,96 @@ export const Card: FC<CardProps> = ({
   stack,
   href,
   isInternal = false,
+  variant = "default",
+  year,
+  status,
+  priority = false,
 }) => {
+  const lead = variant === "lead";
+  const meta = [status, year].filter(Boolean);
+
   return (
     <Link
       href={href}
       target={isInternal ? "_self" : "_blank"}
-      rel={isInternal ? "" : "noopener noreferrer"}
+      rel={isInternal ? undefined : "noopener noreferrer"}
+      className={cn(
+        // No transform on the card itself: lifting it moves it out from under
+        // the pointer and makes the hover flicker at the bottom edge.
+        "group relative flex h-full overflow-hidden rounded-lg border hairline bg-card/60",
+        "transition-[background-color,border-color] duration-300 ease-out",
+        "hover:bg-card hover:border-foreground/40",
+        "focus-visible:border-foreground/40",
+        "motion-reduce:transition-none",
+        lead ? "flex-col md:flex-row" : "flex-col"
+      )}
     >
-      <div className="flex flex-col gap-2 relative group hover:bg-card p-5 rounded-lg transition-all duration-300 cursor-pointer h-full">
+      <div
+        className={cn(
+          "relative shrink-0 overflow-hidden bg-muted",
+          lead ? "aspect-[16/10] md:aspect-auto md:w-[58%]" : "aspect-[16/10]"
+        )}
+      >
         <Image
-          className="rounded-lg"
           src={src}
-          width={320}
-          height={208}
-          sizes="(min-width: 1280px) 33vw, (min-width: 640px) 45vw, 90vw"
-          alt={name}
+          alt={`${name} preview`}
+          fill
+          priority={priority}
+          sizes={
+            lead
+              ? "(min-width: 1024px) 40vw, (min-width: 768px) 55vw, 95vw"
+              : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 95vw"
+          }
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
-        <h3 className="text-3xl lexend font-semibold mt-3">{name}</h3>
-        <div className="flex gap-2 flex-wrap">
-          {stack.map((tech, index) => (
-            <span
-              key={index}
-              className="px-3 py-1 bg-primary rounded-full text-secondary lexend text-sm"
+      </div>
+
+      <div
+        className={cn(
+          "flex flex-1 flex-col gap-3 p-5",
+          lead && "md:justify-center md:gap-4 md:p-10"
+        )}
+      >
+        {meta.length > 0 && (
+          <p className="lexend text-sm text-muted-foreground">
+            {meta.join(", ")}
+          </p>
+        )}
+        <h3
+          className={cn(
+            "bodoni leading-[1.05] tracking-tight pr-10",
+            "underline decoration-transparent decoration-1 underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-foreground motion-reduce:transition-none",
+            lead ? "text-4xl md:text-5xl" : "text-3xl"
+          )}
+        >
+          {name}
+        </h3>
+        <p
+          className={cn(
+            "lexend text-foreground/80 leading-relaxed",
+            lead ? "text-base md:text-lg" : "text-[0.95rem]"
+          )}
+        >
+          {description}
+        </p>
+        <ul className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Stack">
+          {stack.map((tech) => (
+            <li
+              key={tech}
+              className="lexend rounded-full border border-foreground/20 px-2.5 py-0.5 text-xs text-foreground/80"
             >
               {tech}
-            </span>
+            </li>
           ))}
-        </div>
-        <span className="lexend">{description}</span>
-        <div className="absolute top-3 right-3 bg-accent rounded-full p-2 transition-transform group-hover:transform group-hover:translate-x-1 group-hover:translate-y-1 duration-300">
-          <ArrowUpRight />
-        </div>
+        </ul>
       </div>
+
+      <span
+        aria-hidden
+        className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-background text-foreground transition-colors duration-300 group-hover:bg-foreground group-hover:text-background motion-reduce:transition-none"
+      >
+        <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-px group-hover:-translate-y-px motion-reduce:transition-none" />
+      </span>
     </Link>
   );
 };
