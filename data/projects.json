@@ -134,41 +134,48 @@
   {
     "slug": "scroll",
     "name": "Scroll",
-    "description": "Scroll reinvents Wikipedia discovery with an endless, TikTok-inspired feed. Swipe to uncover the world's knowledge, one scroll at a time.",
-    "src": "/projects/scroll.png",
+    "description": "Wikipedia as an endless full-screen feed that learns what you like, quizzes you on what you've scrolled past, and runs entirely on your device.",
+    "src": "/projects/scroll-lead.jpg",
     "stack": [
       "React",
       "TypeScript",
-      "Tailwind CSS"
+      "Tailwind CSS",
+      "Vite",
+      "Leaflet"
     ],
     "href": "https://scroll.alexspark.es",
     "github": "https://github.com/alexsparkes/scroll",
     "featured": false,
     "year": "2024",
     "status": "Active",
-    "detailed_description": "Scroll transforms how people discover Wikipedia content by presenting articles in an endless, swipeable feed similar to TikTok. This innovative approach makes learning addictive and fun, encouraging users to explore topics they might never have searched for. The app curates interesting articles and presents them in bite-sized, engaging formats.",
+    "detailed_description": "Scroll turns Wikipedia into something between a learning app and a short-video feed. Each screen is one article with a picture and a few sentences; swipe for the next, tap to read. On first run it asks what you're into and builds a small taste profile that stays on your device, then mixes every batch from topics you like, links from pages you follow and pure random so you never end up in a bubble. Every eighth screen is a quick question about articles you just passed, subjects open as profile-style Pages, and everything you save appears on a map and a timeline.",
     "key_features": [
-      "Infinite scroll through Wikipedia articles",
-      "Swipe gestures for navigation",
-      "Article summarization and formatting",
-      "Random article discovery",
-      "Bookmark favorite articles",
-      "Search functionality",
-      "Responsive mobile design",
-      "Offline reading capability",
-      "Share articles easily",
-      "Progress tracking"
+      "Taste profile built from a tile quiz and a this-or-that round, stored only in localStorage",
+      "Topic chips that open a feed of one topic, and Surprise me for the topics you like least",
+      "Pages: any subject as a profile with Follow, related pages and its own feed",
+      "Local quick questions: which one, fill in the blank, true or false, which came first, adapting to how you score",
+      "Today's five with a streak, a daily reading goal and Wikipedia's picture of the day",
+      "Your world: saved articles on a Leaflet map and a timeline by year",
+      "Reading settings with Atkinson Hyperlegible, Lexend and OpenDyslexic, plus size and spacing",
+      "Share as a 1080x1920 picture card, read aloud, collections you can share as links",
+      "Offline service worker, installable PWA, seven languages"
     ],
     "technical_highlights": [
-      "Custom Wikipedia API wrapper for better data handling",
-      "Virtualized scrolling for performance with large lists",
-      "Progressive Web App with offline capabilities",
-      "Swipe gesture recognition with touch events",
-      "Intelligent article summarization algorithm",
-      "Responsive design optimized for mobile consumption"
+      "No backend: Wikipedia's action and REST APIs plus Wikimedia's topic classifier via articletopic: search",
+      "Feed mixer that blends topic, link-graph and random sources with weight decay and behaviour signals (lingering vs flicking past)",
+      "Quiz generator with seeded randomness and difficulty that follows the last week of answers, no AI involved",
+      "Reader shows a long article's opening section in under a second via the parse API while the full HTML streams in",
+      "Text-only pages filtered out of the feed so it stays visual",
+      "CSS scroll-snap plates windowed to seven in the DOM, with IntersectionObserver for the active plate",
+      "Offline-capable service worker that deliberately leaves OpenStreetMap tiles uncached to respect their policy",
+      "Typed locale files for seven languages, React 19, Vite and Tailwind 4"
     ],
     "group": "side",
-    "link_label": "Try it"
+    "link_label": "Try it",
+    "gallery": [
+      "/projects/scroll/g-learn.jpg",
+      "/projects/scroll/g-world.jpg"
+    ]
   },
   {
     "slug": "kaiso-ip",
