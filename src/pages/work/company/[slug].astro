@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { CompanyDetail } from "@/components/sections/company-detail";
+import experience from "@/data/experience.json";
+
+export function getStaticPaths() {
+  return experience.map((company) => ({
+    params: { slug: company.slug },
+    props: { company },
+  }));
+}
+
+type Company = (typeof experience)[number];
+
+interface Props {
+  company: Company;
+}
+
+const { company } = Astro.props;
+const logoUrl = company.logo
+  ? company.logo.startsWith("http")
+    ? company.logo
+    : `https://alexspark.es${company.logo}`
+  : undefined;
+---
+
+<BaseLayout
+  title={company.company}
+  description={`My experience working at ${company.company} as a ${company.role}. ${company.description}`}
+  canonicalPath={`/work/company/${company.slug}`}
+  ogTitle={company.company}
+  ogDescription={company.description}
+  ogType="profile"
+  ogImage={logoUrl}
+  ogImageAlt={company.company}
+  twitterCard="summary"
+>
+  <CompanyDetail company={company} />
+</BaseLayout>

@@ -1,0 +1,165 @@
+---
+import "@/styles/globals.css";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
+
+interface Props {
+  title?: string;
+  absoluteTitle?: boolean;
+  description?: string;
+  canonicalPath?: string;
+  keywords?: string[];
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: "website" | "article" | "profile";
+  ogImage?: string;
+  ogImageAlt?: string;
+  twitterCard?: "summary_large_image" | "summary";
+  noindex?: boolean;
+}
+
+const SITE_URL = "https://alexspark.es";
+const SITE_NAME = "Alex Sparkes - Portfolio";
+const DEFAULT_DESCRIPTION =
+  "Portfolio of Alex Sparkes, software developer and co-founder of Heuro Studios.";
+const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image.png`;
+
+const {
+  title,
+  absoluteTitle = false,
+  description = DEFAULT_DESCRIPTION,
+  canonicalPath,
+  keywords,
+  ogTitle,
+  ogDescription,
+  ogType = "website",
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt,
+  twitterCard = "summary_large_image",
+  noindex = false,
+} = Astro.props;
+
+const resolvedTitle = title
+  ? absoluteTitle
+    ? title
+    : `${title} | Alex Sparkes`
+  : SITE_NAME;
+
+const canonicalUrl = canonicalPath
+  ? new URL(canonicalPath, SITE_URL).toString()
+  : undefined;
+
+const ogUrl = canonicalUrl ?? new URL(Astro.url.pathname, SITE_URL).toString();
+const resolvedOgTitle = ogTitle ?? resolvedTitle;
+const resolvedOgDescription = ogDescription ?? description;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Alex Sparkes",
+  url: SITE_URL,
+  jobTitle: "Co-Founder",
+  email: "mailto:alexsparkes@gmail.com",
+  sameAs: [
+    "https://github.com/alexsparkes",
+    "https://www.linkedin.com/in/alex-sparkes/",
+    "https://x.com/alexmsparkes",
+  ],
+  worksFor: {
+    "@type": "Organization",
+    name: "Heuro Studios Limited",
+    url: "https://heuro.studio",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Hull",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={description} />
+    {keywords && keywords.length > 0 && (
+      <meta name="keywords" content={keywords.join(", ")} />
+    )}
+    <meta name="author" content="Alex Sparkes" />
+    <meta name="creator" content="Alex Sparkes" />
+    <meta name="publisher" content="Alex Sparkes" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <meta
+      name="theme-color"
+      content="#ecede8"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#000000"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <link rel="icon" href="/icon.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:title" content={resolvedOgTitle} />
+    <meta property="og:description" content={resolvedOgDescription} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content={ogImage} />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:site" content="@alexmsparkes" />
+    <meta name="twitter:creator" content="@alexmsparkes" />
+    <meta name="twitter:title" content={resolvedOgTitle} />
+    <meta name="twitter:description" content={resolvedOgDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+    />
+
+    <script is:inline>
+      try {
+        var theme = localStorage.getItem("theme") || "system";
+        var prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        var isDark = theme === "dark" || (theme !== "light" && prefersDark);
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+      } catch (e) {}
+    </script>
+
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="d3d9c5ac-fa9b-4b75-87fb-d7328affac4c"
+    ></script>
+  </head>
+  <body id="top" class="min-h-screen bg-background font-sans antialiased">
+    <a
+      href="#main"
+      class="lexend sr-only z-[70] rounded-md bg-foreground px-4 py-2 text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+    >
+      Skip to content
+    </a>
+    <Navbar pathname={Astro.url.pathname} client:load />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

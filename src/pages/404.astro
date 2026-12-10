@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Lost } from "@/components/sections/lost";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="This page doesn't exist."
+  noindex
+>
+  <Lost client:load />
+</BaseLayout>

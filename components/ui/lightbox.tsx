@@ -1,6 +1,3 @@
-"use client";
-
-import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
@@ -169,14 +166,15 @@ export function Lightbox({
                 dragElastic={0.6}
                 onDragEnd={onDragEnd}
               >
-                <Image
+                <img
                   src={item.src}
                   alt={item.alt}
-                  fill
                   sizes="(min-width: 1400px) 1400px, 100vw"
-                  className="pointer-events-none select-none object-contain"
+                  className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
                   draggable={false}
-                  priority
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                   onLoad={(e) => {
                     const img = e.currentTarget;
                     const r = img.naturalWidth / img.naturalHeight;

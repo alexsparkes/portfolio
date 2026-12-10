@@ -1,7 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import Image from "next/image";
 
 const inlineLink =
   "underline decoration-foreground/30 decoration-1 underline-offset-[5px] transition-colors hover:decoration-foreground";
@@ -23,13 +21,13 @@ export const About = () => {
                 </a>
                 , a Hull-based games and immersive digital experiences studio.
                 We&apos;re building our own co-op horror game,{" "}
-                <Link href="/work/sinstruck" className={inlineLink}>
+                <a href="/work/sinstruck" className={inlineLink}>
                   SINSTRUCK
-                </Link>
+                </a>
                 , alongside{" "}
-                <Link href="/work#work" className={inlineLink}>
+                <a href="/work#work" className={inlineLink}>
                   websites for local businesses
-                </Link>
+                </a>
                 . I graduated from the
                 University of Hull with a First in Computer Science for Games
                 Programming, and I&apos;ve been messing around with code since
@@ -42,7 +40,7 @@ export const About = () => {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button className="lexend group gap-2" size="lg" asChild>
-                <Link
+                <a
                   href="https://github.com/alexsparkes"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -50,19 +48,21 @@ export const About = () => {
                   Check out my code
                   <span className="sr-only"> (opens in a new tab)</span>
                   <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
-                </Link>
+                </a>
               </Button>
             </div>
           </div>
 
           <div className="flex justify-center lg:justify-end">
             <div className="relative rounded-full ring-1 ring-foreground/15 ring-offset-8 ring-offset-card">
-              <Image
+              <img
                 src="/alex-sparkes.png"
                 alt="Alex Sparkes"
                 width={320}
                 height={320}
                 sizes="(min-width: 1024px) 20rem, (min-width: 640px) 18rem, 15rem"
+                loading="lazy"
+                decoding="async"
                 className="h-60 w-60 rounded-full object-cover sm:h-72 sm:w-72 lg:h-80 lg:w-80"
               />
             </div>

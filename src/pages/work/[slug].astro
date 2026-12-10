@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ProjectDetail } from "@/components/sections/project-detail";
+import { ProjectMedia } from "@/components/sections/project-media";
+import projects from "@/data/projects.json";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+type Project = (typeof projects)[number];
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const imageUrl = project.src.startsWith("http")
+  ? project.src
+  : `https://alexspark.es${project.src}`;
+---
+
+<BaseLayout
+  title={project.name}
+  description={project.description}
+  canonicalPath={`/work/${project.slug}`}
+  ogTitle={project.name}
+  ogDescription={project.description}
+  ogType="article"
+  ogImage={imageUrl}
+  ogImageAlt={project.name}
+  twitterCard="summary_large_image"
+>
+  <ProjectDetail project={project}>
+    <ProjectMedia
+      name={project.name}
+      src={project.src}
+      gallery={project.gallery}
+      client:visible
+    />
+  </ProjectDetail>
+</BaseLayout>

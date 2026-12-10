@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Hero } from "@/components/sections/hero";
+import { About } from "@/components/sections/about";
+import { Skills } from "@/components/sections/skills";
+import { Work } from "@/components/sections/work";
+import { Photography } from "@/components/sections/photography";
+---
+
+<BaseLayout
+  title="Alex Sparkes, Developer and Co-Founder"
+  absoluteTitle
+  description="Alex Sparkes is a developer and co-founder of Heuro Studios in Hull, UK, building SINSTRUCK, a co-op horror game, alongside websites for clients."
+  canonicalPath="/"
+  keywords={[
+    "Portfolio",
+    "Software Engineer",
+    "TypeScript",
+    "Astro",
+    "Heuro Studios",
+  ]}
+>
+  <Hero client:load />
+  <About />
+  <Skills />
+  <Work />
+  <Photography client:visible />
+</BaseLayout>

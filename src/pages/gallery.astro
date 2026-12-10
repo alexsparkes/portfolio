@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Gallery } from "@/components/sections/gallery";
+import meta from "@/data/gallery-meta.json";
+---
+
+<BaseLayout
+  title="Gallery"
+  description={`Photos Alex Sparkes took in Spain and the UK. All ${meta.photos} he's published are on ${meta.platform}, free for anyone to use.`}
+  canonicalPath="/gallery"
+  keywords={[
+    "Photography",
+    "Travel Photos",
+    "Alex Sparkes Gallery",
+    "Mue Photos",
+    "Alex Sparkes Mue Photos",
+  ]}
+>
+  <Gallery client:load />
+</BaseLayout>

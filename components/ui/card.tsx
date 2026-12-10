@@ -1,8 +1,5 @@
-// components/ui/card.tsx
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { FC } from "react";
+import type { FC } from "react";
 import { cn } from "@/lib/utils";
 
 interface CardProps {
@@ -36,9 +33,9 @@ export const Card: FC<CardProps> = ({
   const meta = [status, year].filter(Boolean);
 
   return (
-    <Link
+    <a
       href={href}
-      target={isInternal ? "_self" : "_blank"}
+      target={isInternal ? undefined : "_blank"}
       rel={isInternal ? undefined : "noopener noreferrer"}
       className={cn(
         // No transform on the card itself: lifting it moves it out from under
@@ -57,18 +54,19 @@ export const Card: FC<CardProps> = ({
           lead ? "aspect-[16/10] md:aspect-auto md:w-[58%]" : "aspect-[16/10]"
         )}
       >
-        <Image
+        <img
           src={src}
           alt={`${name} preview`}
-          fill
-          priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          fetchPriority={priority ? "high" : undefined}
           sizes={
             lead
               ? "(min-width: 1024px) 40vw, (min-width: 768px) 55vw, 95vw"
               : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 95vw"
           }
           className={cn(
-            "object-cover transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+            "absolute inset-0 h-full w-full object-cover transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
             archived && "grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
           )}
         />
@@ -120,6 +118,6 @@ export const Card: FC<CardProps> = ({
       >
         <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-px group-hover:-translate-y-px motion-reduce:transition-none" />
       </span>
-    </Link>
+    </a>
   );
 };

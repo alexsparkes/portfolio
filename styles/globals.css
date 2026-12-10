@@ -1,3 +1,5 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/lexend-deca';
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
@@ -95,6 +97,9 @@
 
 @layer base {
   :root {
+    --font-display: 'Archivo Variable';
+    --font-lexend-deca: 'Lexend Deca Variable';
+
     --background: 72 12% 92%;
     --foreground: 0 0% 3.9%;
 

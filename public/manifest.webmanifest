@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Alex Sparkes - Portfolio",
+  "short_name": "Alex Sparkes",
+  "description": "Portfolio of Alex Sparkes, software developer and co-founder of Heuro Studios.",
+  "lang": "en-GB",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ecede8",
+  "theme_color": "#ecede8",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

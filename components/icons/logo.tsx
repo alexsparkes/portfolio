@@ -1,4 +1,4 @@
-import { SVGProps } from "react";
+import type { SVGProps } from "react";
 
 /** The AS monogram on a 47 x 72 grid. Shared with the favicon and share images. */
 export const LOGO_VIEWBOX = "0 0 47 72";

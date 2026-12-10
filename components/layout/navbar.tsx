@@ -1,12 +1,8 @@
-"use client";
-
-import { SiGithub as Github } from "@icons-pack/react-simple-icons";
+import { Github } from "@/components/icons/github";
 import { Linkedin } from "@/components/icons/linkedin";
 import { Logo } from "@/components/icons/logo";
 import { Menu, X } from "lucide-react";
 import { ModeToggle } from "@/components/theme-toggle";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
@@ -30,15 +26,15 @@ const iconLink =
  * floating pill). The mark and the name sit on the left; plain words on the
  * right draw a 1px underline on hover, and the current page holds a 2px bar.
  */
-export const Navbar = () => {
-  const pathname = usePathname();
+export const Navbar = ({ pathname = "/" }: { pathname?: string }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduce = useReducedMotion();
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
-  const isCurrent = (href: string) => !href.includes("#") && pathname === href;
+  const normalizedPath = pathname !== "/" ? pathname.replace(/\/+$/, "") : "/";
+  const isCurrent = (href: string) => !href.includes("#") && normalizedPath === href;
 
   useEffect(() => {
     document.body.classList.toggle("overflow-hidden", mobileOpen);
@@ -55,13 +51,6 @@ export const Navbar = () => {
       trigger?.focus({ preventScroll: true });
     };
   }, [mobileOpen]);
-
-  // Close on route change (Back/Forward).
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (mobileOpen) setMobileOpen(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
 
   // Escape closes; Tab stays inside the open menu.
   useEffect(() => {
@@ -94,7 +83,7 @@ export const Navbar = () => {
     <>
       <header className="sticky top-0 z-40 border-b hairline bg-background">
         <div className="wrap flex h-16 items-center justify-between gap-6">
-          <Link
+          <a
             href="/"
             aria-label="Alex Sparkes, home"
             className="group -ml-1 flex items-center gap-3 rounded-md px-1 text-foreground"
@@ -103,7 +92,7 @@ export const Navbar = () => {
             <span className="type-display hidden text-xl leading-none tracking-[-0.01em] sm:inline">
               Alex Sparkes
             </span>
-          </Link>
+          </a>
 
           <div className="hidden items-center gap-2 md:flex">
             <nav aria-label="Primary">
@@ -112,7 +101,7 @@ export const Navbar = () => {
                   const current = isCurrent(item.href);
                   return (
                     <li key={item.href}>
-                      <Link
+                      <a
                         href={item.href}
                         aria-current={current ? "page" : undefined}
                         className={`group relative inline-flex h-11 items-center px-3 transition-colors duration-150 ${
@@ -128,7 +117,7 @@ export const Navbar = () => {
                               : "h-px scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
                           }`}
                         />
-                      </Link>
+                      </a>
                     </li>
                   );
                 })}
@@ -139,7 +128,7 @@ export const Navbar = () => {
 
             <div className="flex items-center">
               {SOCIALS.map(({ href, label, Icon }) => (
-                <Link
+                <a
                   key={href}
                   href={href}
                   target="_blank"
@@ -148,7 +137,7 @@ export const Navbar = () => {
                   className={iconLink}
                 >
                   <Icon aria-hidden />
-                </Link>
+                </a>
               ))}
               <ModeToggle />
             </div>
@@ -190,7 +179,7 @@ export const Navbar = () => {
             }}
           >
             <div className="wrap flex h-16 shrink-0 items-center justify-between border-b hairline">
-              <Link
+              <a
                 href="/"
                 aria-label="Alex Sparkes, home"
                 className="-ml-1 flex items-center gap-3 rounded-md px-1 text-foreground"
@@ -198,7 +187,7 @@ export const Navbar = () => {
               >
                 <Logo className="h-8 w-auto" />
                 <span className="type-display text-xl leading-none">Alex Sparkes</span>
-              </Link>
+              </a>
               <button
                 type="button"
                 className="lexend -mr-2 inline-flex h-11 items-center gap-2 rounded-md px-2 text-[0.95rem] text-foreground"
@@ -221,7 +210,7 @@ export const Navbar = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: reduce ? 0 : 0.05 + i * 0.04 }}
                   >
-                    <Link
+                    <a
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       aria-current={isCurrent(item.href) ? "page" : undefined}
@@ -230,7 +219,7 @@ export const Navbar = () => {
                       }`}
                     >
                       {item.label}
-                    </Link>
+                    </a>
                   </motion.li>
                 ))}
               </ul>
@@ -239,7 +228,7 @@ export const Navbar = () => {
             <div className="wrap flex items-center justify-between">
               <div className="-ml-3 flex items-center">
                 {SOCIALS.map(({ href, label, Icon }) => (
-                  <Link
+                  <a
                     key={href}
                     href={href}
                     target="_blank"
@@ -249,7 +238,7 @@ export const Navbar = () => {
                     onClick={() => setMobileOpen(false)}
                   >
                     <Icon aria-hidden />
-                  </Link>
+                  </a>
                 ))}
               </div>
               <ModeToggle />

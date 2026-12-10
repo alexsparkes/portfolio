@@ -1,6 +1,4 @@
-import { FC } from "react";
-import { ProjectMedia } from "@/components/sections/project-media";
-import Link from "next/link";
+import type { FC, ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { SiGithub as Github, SiSteam } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
@@ -27,6 +25,7 @@ interface Project {
 
 interface ProjectDetailProps {
   project: Project;
+  children?: ReactNode;
 }
 
 const chip =
@@ -46,7 +45,7 @@ const RowList: FC<{ items: string[] }> = ({ items }) => (
   </ul>
 );
 
-export const ProjectDetail: FC<ProjectDetailProps> = ({ project }) => {
+export const ProjectDetail: FC<ProjectDetailProps> = ({ project, children }) => {
   const meta = [project.status, project.year].filter(Boolean);
   const features = project.key_features ?? [];
   const highlights = project.technical_highlights ?? [];
@@ -58,7 +57,7 @@ export const ProjectDetail: FC<ProjectDetailProps> = ({ project }) => {
 
   return (
     <article className="wrap pb-20 pt-6 sm:pt-10">
-      <Link
+      <a
         href="/work"
         className="lexend group inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none"
       >
@@ -67,7 +66,7 @@ export const ProjectDetail: FC<ProjectDetailProps> = ({ project }) => {
           aria-hidden
         />
         Back to Work
-      </Link>
+      </a>
 
       <header className="mt-8 grid gap-8 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end lg:gap-16">
         <div className="min-w-0">
@@ -124,7 +123,7 @@ export const ProjectDetail: FC<ProjectDetailProps> = ({ project }) => {
         </div>
       </header>
 
-      <ProjectMedia name={project.name} src={project.src} gallery={project.gallery} />
+      {children}
 
       <div className="mt-16 space-y-12 sm:mt-24">
         {project.detailed_description && (
@@ -168,7 +167,7 @@ export const ProjectDetail: FC<ProjectDetailProps> = ({ project }) => {
         aria-label="More projects"
         className="mt-16 flex flex-col-reverse gap-8 border-t hairline pt-8 sm:flex-row sm:items-end sm:justify-between"
       >
-        <Link
+        <a
           href="/work"
           className="lexend group inline-flex items-center gap-2 font-medium underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground motion-reduce:transition-none"
         >
@@ -177,10 +176,10 @@ export const ProjectDetail: FC<ProjectDetailProps> = ({ project }) => {
             aria-hidden
           />
           View more projects
-        </Link>
+        </a>
 
         {next && (
-          <Link
+          <a
             href={`/work/${next.slug}`}
             className="group min-w-0 sm:text-right"
           >
@@ -204,7 +203,7 @@ export const ProjectDetail: FC<ProjectDetailProps> = ({ project }) => {
                 className="h-6 w-6 shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-[3px] motion-reduce:transition-none"
               />
             </span>
-          </Link>
+          </a>
         )}
       </nav>
     </article>

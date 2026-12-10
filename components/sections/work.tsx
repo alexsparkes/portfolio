@@ -1,11 +1,9 @@
 // components/sections/work.tsx
-import { FC } from "react";
+import type { FC } from "react";
 import { Card } from "@/components/ui/card";
 import projectsData from "@/data/projects.json";
 import experience from "@/data/experience.json";
 import { Calendar, MapPin, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 
 type Project = {
   slug: string;
@@ -74,7 +72,7 @@ export const Work: FC<{ standalone?: boolean }> = ({ standalone = false }) => {
                     Built through my studio, Heuro Studios, for businesses in and around Hull.
                   </p>
                 </div>
-                <Link
+                <a
                   href="https://heuro.studio/contact"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -90,7 +88,7 @@ export const Work: FC<{ standalone?: boolean }> = ({ standalone = false }) => {
                     aria-hidden
                     className="absolute inset-x-0 bottom-0 h-px bg-foreground/25 transition-colors group-hover:bg-foreground"
                   />
-                </Link>
+                </a>
               </div>
               <div className="grid gap-6 sm:grid-cols-2">{clients.map((p) => renderCard(p))}</div>
             </div>
@@ -112,7 +110,7 @@ export const Work: FC<{ standalone?: boolean }> = ({ standalone = false }) => {
           <ul className="border-t hairline">
             {experience.map((job) => (
               <li key={job.slug} className="border-b hairline">
-                <Link
+                <a
                   href={`/work/company/${job.slug}`}
                   className="group relative -mx-3 flex items-start gap-4 rounded-lg px-3 py-6 transition-colors duration-200 hover:bg-card motion-reduce:transition-none sm:gap-5"
                 >
@@ -121,11 +119,13 @@ export const Work: FC<{ standalone?: boolean }> = ({ standalone = false }) => {
                       "logoFill" in job && job.logoFill ? "" : "bg-white"
                     }`}
                   >
-                    <Image
+                    <img
                       src={job.logo}
                       alt={`${job.company} logo`}
                       width={48}
                       height={48}
+                      loading="lazy"
+                      decoding="async"
                       className={
                         "logoFill" in job && job.logoFill
                           ? "h-full w-full object-cover"
@@ -158,7 +158,7 @@ export const Work: FC<{ standalone?: boolean }> = ({ standalone = false }) => {
                     aria-hidden
                     className="absolute right-3 top-6 h-6 w-6 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none"
                   />
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

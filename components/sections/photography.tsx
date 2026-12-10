@@ -1,9 +1,5 @@
-"use client";
-
-import Image from "next/image";
 import { useState } from "react";
 import { Lightbox } from "@/components/ui/lightbox";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import gallery from "@/data/gallery.json";
 import meta from "@/data/gallery-meta.json";
@@ -42,7 +38,7 @@ export const Photography = () => {
           free for anyone to use.
         </p>
       </div>
-      <Link
+      <a
         href={meta.profileUrl}
         target="_blank"
         rel="noopener noreferrer"
@@ -54,7 +50,7 @@ export const Photography = () => {
           aria-hidden
           className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
         />
-      </Link>
+      </a>
     </div>
 
     <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
@@ -74,20 +70,22 @@ export const Photography = () => {
               animating a CSS filter repaints the whole image every frame.
             */}
             <span className="absolute inset-0 block transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025] group-focus-visible:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-              <Image
+              <img
                 src={p.src}
                 alt=""
-                fill
                 sizes="(min-width: 1024px) 30vw, 48vw"
-                className="object-cover"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
               />
-              <Image
+              <img
                 src={p.src}
                 alt=""
                 aria-hidden
-                fill
                 sizes="(min-width: 1024px) 30vw, 48vw"
-                className="object-cover grayscale contrast-[1.08] brightness-[0.97] transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none [@media(hover:none)]:hidden"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover grayscale contrast-[1.08] brightness-[0.97] transition-opacity duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none [@media(hover:none)]:hidden"
               />
             </span>
           </button>

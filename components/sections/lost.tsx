@@ -1,6 +1,3 @@
-"use client";
-
-import Link from "next/link";
 import { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,22 +34,22 @@ export const Lost = () => {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button className="lexend group gap-2" size="lg" asChild>
-              <Link href="/">
+              <a href="/">
                 <ArrowLeft
                   aria-hidden
                   className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5 motion-reduce:transition-none"
                 />
                 Back to home
-              </Link>
+              </a>
             </Button>
             <Button variant="outline" className="lexend group gap-2" size="lg" asChild>
-              <Link href="/work">
+              <a href="/work">
                 See my work
                 <ArrowRight
                   aria-hidden
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
                 />
-              </Link>
+              </a>
             </Button>
           </div>
         </div>

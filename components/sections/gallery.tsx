@@ -1,8 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import Image from "next/image";
-import Flag from "react-world-flags";
+import { Flag } from "@/components/icons/flag";
 import { ArrowUpRight } from "lucide-react";
 import { Lightbox } from "@/components/ui/lightbox";
 import { Button } from "@/components/ui/button";
@@ -80,13 +77,14 @@ export const Gallery = () => {
               aria-label={`Open photo: ${placeLabel(image)}`}
               className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-lg bg-muted text-left"
             >
-              <Image
+              <img
                 src={image.src}
                 alt={altFor(image)}
-                fill
-                priority={index < 2}
+                loading={index < 2 ? "eager" : "lazy"}
+                fetchPriority={index < 2 ? "high" : undefined}
+                decoding="async"
                 sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 30vw, 50vw"
-                className="object-cover transition-transform duration-[400ms] ease-out group-hover:scale-[1.03] group-hover:duration-[600ms] group-focus-visible:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] ease-out group-hover:scale-[1.03] group-hover:duration-[600ms] group-focus-visible:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
               <span
                 aria-hidden

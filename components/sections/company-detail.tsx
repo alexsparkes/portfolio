@@ -1,7 +1,5 @@
-import { FC } from "react";
+import type { FC } from "react";
 import { Calendar, MapPin, ExternalLink, ArrowLeft, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import press from "@/data/press.json";
 
@@ -56,7 +54,7 @@ export const CompanyDetail: FC<CompanyDetailProps> = ({ company }) => {
 
   return (
     <article className="wrap pb-20 pt-6 sm:pt-10">
-      <Link
+      <a
         href="/work"
         className="lexend group inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none"
       >
@@ -65,7 +63,7 @@ export const CompanyDetail: FC<CompanyDetailProps> = ({ company }) => {
           aria-hidden
         />
         Back to Work
-      </Link>
+      </a>
 
       <header className="mt-8 grid gap-8 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end lg:gap-16">
         <div className="min-w-0">
@@ -74,13 +72,13 @@ export const CompanyDetail: FC<CompanyDetailProps> = ({ company }) => {
               company.logoFill ? "" : "bg-white"
             }`}
           >
-            {/* Remote logos can be SVG; skip the optimizer so they render as-is */}
-            <Image
+            <img
               src={logo}
               alt={`${company.company} logo`}
               width={64}
               height={64}
-              unoptimized={logo.endsWith(".svg")}
+              loading="eager"
+              decoding="async"
               className={
                 company.logoFill
                   ? "h-full w-full object-cover"
@@ -226,7 +224,7 @@ export const CompanyDetail: FC<CompanyDetailProps> = ({ company }) => {
       </div>
 
       <div className="mt-16 border-t hairline pt-8">
-        <Link
+        <a
           href="/work"
           className="lexend group inline-flex items-center gap-2 font-medium underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground motion-reduce:transition-none"
         >
@@ -235,7 +233,7 @@ export const CompanyDetail: FC<CompanyDetailProps> = ({ company }) => {
             aria-hidden
           />
           View more work
-        </Link>
+        </a>
       </div>
     </article>
   );

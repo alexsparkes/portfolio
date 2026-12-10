@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 const EMAIL = "hello@alexspark.es";
@@ -89,7 +88,7 @@ export const Footer = () => (
               <ul className="space-y-1">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link
+                    <a
                       href={l.href}
                       className={footLink}
                       {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -97,7 +96,7 @@ export const Footer = () => (
                       {l.label}
                       {l.external && <span className="sr-only"> (opens in a new tab)</span>}
                       <span aria-hidden className={underline} />
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -107,10 +106,7 @@ export const Footer = () => (
       </div>
 
       <div className="lexend mt-20 flex flex-wrap items-center justify-between gap-4 border-t hairline pt-6 text-sm text-muted-foreground">
-        <p>
-          &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Alex Sparkes ·
-          Hull, UK
-        </p>
+        <p>&copy; {new Date().getFullYear()} Alex Sparkes · Hull, UK</p>
         <a href="#top" className={`${footLink} text-muted-foreground`}>
           Back to top
           <ArrowUp aria-hidden className="h-4 w-4" />
