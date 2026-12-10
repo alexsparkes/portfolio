@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { LOGO_PATHS, LOGO_VIEWBOX } from "@/components/icons/logo";
 
+export const dynamic = "force-static";
 export const alt = "Alex Sparkes, developer and co-founder of Heuro Studios";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

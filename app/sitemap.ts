@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 import experience from "@/data/experience.json";
 import projects from "@/data/projects.json";
 
+export const dynamic = "force-static";
+
 const baseUrl = "https://alexspark.es";
 
 // No lastModified: the content is static JSON with no per-entry dates, and

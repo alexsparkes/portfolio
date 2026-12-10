@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { LOGO_PATHS, LOGO_VIEWBOX } from "@/components/icons/logo";
 
+export const dynamic = "force-static";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 

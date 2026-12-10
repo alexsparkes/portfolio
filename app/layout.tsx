@@ -6,7 +6,6 @@ import Script from "next/script";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { Archivo, Lexend_Deca } from "next/font/google";
 
@@ -114,7 +113,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <Footer />
         </ThemeProvider>
-        <SpeedInsights />
         <Script
           defer
           src="https://cloud.umami.is/script.js"
