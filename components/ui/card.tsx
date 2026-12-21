@@ -70,6 +70,10 @@ export const Card: FC<CardProps> = ({
             archived && "grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
           )}
         />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-black/25 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+        />
       </div>
 
       <div
