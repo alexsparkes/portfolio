@@ -2,16 +2,20 @@
 
 Source for [alexspark.es](https://alexspark.es), the personal portfolio of Alex Sparkes, co-founder and CTO of Heuro Studios.
 
+It's a mostly static site: Astro renders every page to HTML at build time, and small React islands add interactivity (the hero, gallery, lightbox, theme toggle) only where it's needed.
+
 ## Stack
 
-- [Next.js 16](https://nextjs.org) (App Router, Turbopack) and React 19
-- TypeScript 6 (strict)
-- Tailwind CSS v4 (CSS-first config in `styles/globals.css`, PostCSS via `@tailwindcss/postcss`) with `tw-animate-css`
-- shadcn/ui-style primitives in `components/ui` built on Radix UI, `class-variance-authority`, `clsx` and `tailwind-merge`
-- Framer Motion, Lucide and Simple Icons, `next-themes` for light/dark mode
-- Fonts via `next/font/google` (Archivo with its width axis, Lexend Deca)
-- Vercel Speed Insights and Umami for analytics
-- [Bun](https://bun.sh) as package manager, ESLint 9 flat config (`eslint-config-next`)
+- [Astro 7](https://astro.build) with `@astrojs/react` islands (React 19), built to static HTML
+- TypeScript 6 (strict). Held below 7 until `astro check` and `typescript-eslint` support it
+- Tailwind CSS v4 via `@tailwindcss/vite`, with CSS-first config and design tokens in `styles/globals.css`, plus `tw-animate-css`
+- shadcn/ui-style primitives in `components/ui`, built on Radix UI, `class-variance-authority`, `clsx` and `tailwind-merge`
+- Framer Motion, Lucide and Simple Icons
+- Light, dark and system themes through a small hook in `lib/theme.ts` (stored in `localStorage`)
+- Fonts self-hosted through Fontsource: Archivo (with its width axis) and Lexend Deca
+- [Umami](https://umami.is) for privacy-friendly analytics
+- Hosted on Cloudflare Workers (static assets) and deployed with the [`cf` CLI](https://developers.cloudflare.com/cf/)
+- [Bun](https://bun.sh) as package manager, ESLint 10 flat config with `typescript-eslint` and `eslint-plugin-react-hooks`
 
 ## Getting started
 
@@ -22,34 +26,51 @@ bun install
 bun dev
 ```
 
-The dev server runs at http://localhost:3000.
+The dev server runs at http://localhost:4321.
 
 ## Scripts
 
-| Script              | What it does                                        |
-| ------------------- | --------------------------------------------------- |
-| `bun dev`           | Start the dev server                                |
-| `bun run build`     | Production build                                    |
-| `bun start`         | Serve the production build                          |
-| `bun run lint`      | Run ESLint (`lint:fix` to auto-fix)                 |
-| `bun run typecheck` | Type-check with `tsc --noEmit`                      |
-| `bun run analyze`   | Open Next's Turbopack bundle analyzer               |
+| Script                | What it does                                              |
+| --------------------- | --------------------------------------------------------- |
+| `bun dev`             | Start the Astro dev server                                |
+| `bun run build`       | Production build (static pages, plus Cloudflare output)   |
+| `bun run preview`     | Serve the production build locally                        |
+| `bun run lint`        | Run ESLint (`lint:fix` to auto-fix)                       |
+| `bun run typecheck`   | `astro check` plus `tsc --noEmit`                         |
+| `bun run deploy`      | Build, then deploy with `cf deploy --prebuilt`            |
+| `bun run generate-types` | Regenerate Cloudflare types with `cf workers types`    |
 
 ## Structure
 
 ```
-app/            Routes: home, /work, /work/[slug], /work/company/[slug], /gallery
-                plus robots.ts, sitemap.ts, manifest.ts, icon.tsx, apple-icon.tsx, opengraph-image.tsx, not-found.tsx, global-error.tsx
-components/     layout/ (navbar, footer), sections/ (page sections), ui/ (primitives)
-data/           JSON content: projects, experience, gallery
-lib/            Shared helpers (cn)
-public/         Static images and logos
+src/pages/      Routes: index, work, work/[slug], work/company/[slug], gallery, 404, sitemap.xml
+src/layouts/    BaseLayout.astro (head, metadata, structured data, analytics)
+components/     layout/ (navbar, footer), sections/ (page sections and islands), ui/ (primitives), icons/
+data/           JSON content: projects, experience, gallery, press
+lib/            Shared helpers (cn, theme hook)
+public/         Static images, logos, icons, manifest, robots.txt and the _headers file
 styles/         globals.css (Tailwind theme and tokens)
 ```
 
-Content lives in `data/*.json`. Adding an entry to `projects.json` or `experience.json` (each with a unique `slug`) creates its detail page and adds it to the sitemap automatically at build time.
+Design decisions (colours, type scale, components) are written up in [`DESIGN.md`](./DESIGN.md).
 
-Remote images are served through `next/image`; allowed hosts are listed in `next.config.mjs` (`images.remotePatterns`).
+## Content
+
+Content lives in `data/*.json`. Adding an entry to `projects.json` or `experience.json`, each with a unique `slug`, creates its detail page and adds it to `sitemap.xml` automatically at build time.
+
+Each project has a `group` of `game`, `client` or `side`, which decides where it appears on the work page. A project's `status` and `year` show as chips on its card.
+
+## Deployment
+
+Cloudflare Workers Builds deploys every push to `main`:
+
+- **Build command:** `bun run build`
+- **Deploy command:** `bunx cf deploy --prebuilt`
+- **Config:** `cloudflare.config.ts` (worker name, compatibility date, static asset handling)
+
+`cf` ignores `wrangler.jsonc`, which is no longer in the repo. Pushes to other branches build as previews using the separate Previews Base settings in the Cloudflare dashboard.
+
+Security and caching headers (`X-Frame-Options`, long-lived caching for `/_astro/*`) are set in `public/_headers`.
 
 ## Contact
 
