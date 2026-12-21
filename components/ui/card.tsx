@@ -50,7 +50,7 @@ export const Card: FC<CardProps> = ({
     >
       <div
         className={cn(
-          "relative shrink-0 overflow-hidden bg-muted",
+          "relative isolate shrink-0 overflow-hidden bg-muted [transform:translateZ(0)]",
           lead ? "aspect-[16/10] md:aspect-auto md:w-[58%]" : "aspect-[16/10]"
         )}
       >
@@ -66,7 +66,7 @@ export const Card: FC<CardProps> = ({
               : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 95vw"
           }
           className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+            "absolute inset-0 h-full w-full transform-gpu object-cover will-change-transform [backface-visibility:hidden] transition-[transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
             archived && "grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
           )}
         />
@@ -79,9 +79,21 @@ export const Card: FC<CardProps> = ({
         )}
       >
         {meta.length > 0 && (
-          <p className="lexend text-sm text-muted-foreground">
-            {meta.join(", ")}
-          </p>
+          <ul className="flex flex-wrap gap-1.5" aria-label="Status and year">
+            {meta.map((m) => (
+              <li
+                key={m}
+                className={cn(
+                  "lexend rounded-full px-2.5 py-0.5 text-xs font-medium",
+                  m === status
+                    ? "bg-foreground text-background"
+                    : "border border-foreground/20 text-foreground/70"
+                )}
+              >
+                {m}
+              </li>
+            ))}
+          </ul>
         )}
         <h3
           className={cn(
