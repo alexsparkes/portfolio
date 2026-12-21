@@ -50,7 +50,7 @@ export const Card: FC<CardProps> = ({
     >
       <div
         className={cn(
-          "relative isolate shrink-0 overflow-hidden bg-muted",
+          "relative shrink-0 overflow-hidden bg-muted",
           lead ? "aspect-[16/10] md:aspect-auto md:w-[58%]" : "aspect-[16/10]"
         )}
       >
@@ -66,7 +66,7 @@ export const Card: FC<CardProps> = ({
               : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 95vw"
           }
           className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+            "absolute inset-0 h-full w-full object-cover transition-[filter] duration-300 ease-out motion-reduce:transition-none",
             archived && "grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
           )}
         />
