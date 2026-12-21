@@ -70,6 +70,8 @@ Cloudflare Workers Builds deploys every push to `main`:
 
 `cf` ignores `wrangler.jsonc`, which is no longer in the repo. Pushes to other branches build as previews using the separate Previews Base settings in the Cloudflare dashboard.
 
+CI (`.github/workflows/ci.yml`) runs lint, typecheck and a build on every push to `main` and on pull requests.
+
 Security and caching headers (`X-Frame-Options`, long-lived caching for `/_astro/*`) are set in `public/_headers`.
 
 ## Contact
