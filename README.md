@@ -69,7 +69,7 @@ Cloudflare Workers Builds deploys every push to `main`:
 - **Deploy command:** `bunx cf deploy --prebuilt`
 - **Config:** `cloudflare.config.ts` (worker name, compatibility date, static asset handling)
 
-`cf` ignores `wrangler.jsonc`, which is no longer in the repo. Previews for other branches are switched off in the Worker's build settings.
+`cf` ignores `wrangler.jsonc`, which is no longer in the repo. Pushes to other branches build as previews using the separate Previews Base settings in the Cloudflare dashboard.
 
 CI (`.github/workflows/ci.yml`) runs `bun run check` (lint and typecheck) and a build on every push to `main` and on pull requests.
 
