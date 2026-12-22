@@ -10,6 +10,7 @@
     "typecheck": "astro check && tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "check": "bun run lint && bun run typecheck",
     "deploy": "bun run build && cf deploy --prebuilt",
     "generate-types": "cf workers types"
   },

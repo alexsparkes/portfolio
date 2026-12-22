@@ -37,6 +37,7 @@ The dev server runs at http://localhost:4321.
 | `bun run preview`     | Serve the production build locally                        |
 | `bun run lint`        | Run ESLint (`lint:fix` to auto-fix)                       |
 | `bun run typecheck`   | `astro check` plus `tsc --noEmit`                         |
+| `bun run check`       | Lint and typecheck, as CI runs them                       |
 | `bun run deploy`      | Build, then deploy with `cf deploy --prebuilt`            |
 | `bun run generate-types` | Regenerate Cloudflare types with `cf workers types`    |
 
@@ -68,9 +69,9 @@ Cloudflare Workers Builds deploys every push to `main`:
 - **Deploy command:** `bunx cf deploy --prebuilt`
 - **Config:** `cloudflare.config.ts` (worker name, compatibility date, static asset handling)
 
-`cf` ignores `wrangler.jsonc`, which is no longer in the repo. Pushes to other branches build as previews using the separate Previews Base settings in the Cloudflare dashboard.
+`cf` ignores `wrangler.jsonc`, which is no longer in the repo. Previews for other branches are switched off in the Worker's build settings.
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck and a build on every push to `main` and on pull requests.
+CI (`.github/workflows/ci.yml`) runs `bun run check` (lint and typecheck) and a build on every push to `main` and on pull requests.
 
 Security and caching headers (`X-Frame-Options`, long-lived caching for `/_astro/*`) are set in `public/_headers`.
 
